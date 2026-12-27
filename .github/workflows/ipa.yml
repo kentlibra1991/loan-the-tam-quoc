@@ -1,0 +1,29 @@
+name: Dựng IPA
+# Tự chạy khi đổi game hoặc mã iOS. Cũng bấm chạy tay được trong tab Actions.
+on:
+  push:
+    paths: [game/**, ios/**, .github/workflows/ipa.yml]
+  workflow_dispatch:
+permissions:
+  contents: write # để đăng file IPA vào mục Releases
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dựng IPA chưa ký
+        run: ios/dung_ipa.sh
+      - name: Chạy thử trên iPhone giả lập
+        run: ios/chay_thu.sh
+      - name: Đăng lên Releases
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ipa=$(ls ra/*.ipa); ban=${ipa##*_}; ban=${ban%.ipa}
+          gh release view "$ban" >/dev/null 2>&1 || gh release create "$ban" --target "$GITHUB_SHA" --title "Loạn Thế Tam Quốc $ban" --notes "File IPA chưa ký. Ký và cài bằng ESign hoặc Sideloadly."
+          gh release upload "$ban" ra/* --clobber
