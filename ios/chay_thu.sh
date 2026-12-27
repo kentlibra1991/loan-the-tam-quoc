@@ -1,11 +1,14 @@
 #!/bin/bash
-# Chạy thử trên iPhone giả lập: game mở được, có bản sao save, cài đè còn save, mất localStorage vẫn khôi phục được.
+# Chạy thử trên iPhone giả lập: game mở được, có bản sao save, mất localStorage vẫn khôi phục được,
+# cài bản này đè lên bản game ở commit trước vẫn còn save, cài mới từ đầu cũng chạy.
 # Ảnh chụp nằm trong ra/. Sai bước nào thì dừng với lỗi ở bước đó.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 APP=vn.loanthe.tamquoc
 BANG=dung/Release-iphonesimulator/LoanThe.app
+BANG_DOC=dung/Doc.app
 mkdir -p ra
+rm -rf dung/Cu.app "$BANG_DOC"
 xcodebuild -project ios/LoanThe.xcodeproj -target LoanThe -configuration Release -sdk iphonesimulator \
   SYMROOT="$PWD/dung" OBJROOT="$PWD/dung/tam" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO -quiet build
 may=$(xcrun simctl list devices available -j | python3 -c '
@@ -27,8 +30,12 @@ cho_cap() { # chờ tới khi bản sao có nhân vật đúng cấp
   echo "LỖI: $2 (cấp đọc được: '$(cap || true)')"; chup loi; exit 1
 }
 
-xcrun simctl install "$may" "$BANG"
-mo; cho_cap 1 "mở game lần đầu không thấy bản sao save"; sleep 5; chup 1_lan_dau
+# Bản cũ: cùng vỏ app, game lấy ở commit trước (không có thì dùng luôn bản này)
+cp -R "$BANG" dung/Cu.app
+git show HEAD^:game/index.html > dung/Cu.app/index.html 2>/dev/null || cp game/index.html dung/Cu.app/index.html
+echo "Bản cũ: $(grep -oE -m1 '<title>[^<]*' dung/Cu.app/index.html)"
+xcrun simctl install "$may" dung/Cu.app
+mo; cho_cap 1 "mở game lần đầu không thấy bản sao save"
 tat
 echo "1. Mở được game, có bản sao save"
 
@@ -44,16 +51,22 @@ dau() { python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["app_ios_
 truoc=$(dau); mo
 for _ in $(seq 30); do [ "$(dau)" != "$truoc" ] && break; sleep 2; done
 [ "$(dau)" != "$truoc" ] || { echo "LỖI: game không ghi lại bản sao sau khi khôi phục"; chup loi; exit 1; }
-cho_cap 42 "mất dữ liệu web thì không khôi phục được save"; sleep 5; chup 2_khoi_phuc
+cho_cap 42 "mất dữ liệu web thì không khôi phục được save"
 tat
 echo "2. Mất localStorage vẫn khôi phục được save"
 
-# Cài đè, lần này khóa màn hình ngang để chụp vùng tai thỏ; bỏ bản sao để chắc localStorage tự còn
+cp -R "$BANG" "$BANG_DOC"
+# Cài bản này đè lên bản cũ, lần này khóa màn hình ngang để chụp vùng tai thỏ; bỏ bản sao để chắc localStorage tự còn
 /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" -c "Add :UISupportedInterfaceOrientations array" \
   -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationLandscapeRight" "$BANG/Info.plist"
 xcrun simctl install "$may" "$BANG"
 rm -f "$(save)"
-mo; cho_cap 42 "cài đè làm mất save trong localStorage"; sleep 5; chup 3_cai_de_ngang
+mo; cho_cap 42 "cài đè làm mất save trong localStorage"; sleep 5; chup 1_cai_de_ngang
 tat
+echo "3. Cài đè lên bản cũ còn save"
+
+xcrun simctl uninstall "$may" $APP
+xcrun simctl install "$may" "$BANG_DOC"
+mo; cho_cap 1 "cài mới từ đầu không chạy"; sleep 5; chup 2_cai_moi
+echo "4. Cài mới từ đầu chạy được"
 xcrun simctl shutdown "$may"
-echo "3. Cài đè còn save"
