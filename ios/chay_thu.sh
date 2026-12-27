@@ -39,11 +39,11 @@ mo; cho_cap 1 "mở game lần đầu không thấy bản sao save"
 tat
 echo "1. Mở được game, có bản sao save"
 
-# Giả một save cấp 42 mới hơn bản trong máy, xóa sạch dữ liệu web: app phải lấy lại từ bản sao
+# Giả một save cấp 42, đã qua phần mở đầu, mới hơn bản trong máy, xóa sạch dữ liệu web: app phải lấy lại từ bản sao
 python3 - "$(save)" <<'P'
 import json, sys
 b = json.load(open(sys.argv[1])); c = json.loads(b["tamquoc_character_v04"])
-c["character"]["level"] = 42; b["tamquoc_character_v04"] = json.dumps(c)
+c["character"]["level"] = 42; c["moDau"] = 1; b["tamquoc_character_v04"] = json.dumps(c)
 json.dump(b, open(sys.argv[1], "w"))
 P
 rm -rf "$(xcrun simctl get_app_container "$may" $APP data)/Library/WebKit"
