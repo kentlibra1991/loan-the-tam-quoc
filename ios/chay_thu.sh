@@ -69,4 +69,15 @@ xcrun simctl uninstall "$may" $APP
 xcrun simctl install "$may" "$BANG_DOC"
 mo; cho_cap 1 "cài mới từ đầu không chạy"; sleep 5; chup 2_cai_moi
 echo "4. Cài mới từ đầu chạy được"
+tat
+
+# Trailer: bản thử tự bấm nút TRAILER trên màn tiêu đề (chỉ sửa trong bản giả lập), chụp vài lúc để nhìn bằng mắt
+if grep -q 'id="mdXem"' game/index.html; then
+  echo '<script>setTimeout(function(){document.getElementById("mdXem").click()},4000)</script>' >> "$BANG_DOC/index.html"
+  xcrun simctl install "$may" "$BANG_DOC"
+  mo
+  for i in 1 2 3 4 5 6 7 8; do sleep 7; chup "3_trailer_$i"; done
+  tat
+  echo "5. Đã chụp trailer"
+fi
 xcrun simctl shutdown "$may"
