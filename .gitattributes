@@ -1,0 +1,5 @@
+nguon/** text eol=lf
+*.webp -text
+*.png -text
+*.jpg -text
+*.woff2 -text

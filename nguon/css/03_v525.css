@@ -1,0 +1,21 @@
+@media (pointer:coarse){
+#gameMenuOverlay,#settingsOverlay,#worldMapOverlay{padding:0!important;z-index:200!important}
+#gameMenuWindow,#settingsWindow,#worldMapOverlay>*{width:100%!important;max-width:none!important;height:100%!important;max-height:100%!important;margin:0!important;border-radius:0!important;overflow:auto!important}
+#autoFarmPanel{left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;max-height:none!important;overflow:auto!important;border-radius:0!important;z-index:200!important}
+#gameMenuOverlay,#gameMenuOverlay *,#settingsOverlay,#settingsOverlay *,#worldMapOverlay,#worldMapOverlay *,#autoFarmPanel,#autoFarmPanel *{touch-action:pan-x pan-y!important}
+.gameMenuHeader,.settingsHead{position:sticky;top:0;z-index:40;background:#1b293b;padding:4px 10px!important;margin:0!important;font-size:12px}
+#gameMenuClose,#settingsClose,#farmClose{padding:6px 12px!important;font-size:11px!important}
+.gameMenuTabs{padding:3px 6px!important;gap:5px!important}.gameMenuTab{padding:6px 2px!important;font-size:11px!important}
+.gameMenuBody{padding:4px 8px!important;max-height:none!important;overflow:visible!important}
+#charPanel,#skillPanel,#inventory,#bagWindow{width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;padding:4px!important;margin:0!important}
+.statRow{padding:3px 0!important;font-size:11px!important}.statFoot{margin:4px 0!important}
+.bagHeader{font-size:12px!important;margin:0 0 4px!important;padding:2px!important}#bagClose{display:none!important}
+.bagLayout{display:grid!important;grid-template-columns:minmax(0,3fr) minmax(0,2fr)!important;gap:6px!important;max-height:none!important;overflow:visible!important}
+.bagSection{padding:5px!important;min-width:0}
+#bagQuickTools{gap:4px!important;margin-bottom:4px!important}#bagQuickTools button{min-width:0!important;padding:5px 3px!important;font-size:9px!important}
+#bagGrid{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:3px!important}
+#bagGrid>*{min-width:0!important;min-height:0!important;height:34px!important;aspect-ratio:auto!important;padding:1px!important}
+#equipmentGrid{gap:3px!important}#equipmentGrid>*{min-height:0!important;height:58px!important;padding:1px!important;font-size:9px!important;gap:0!important;line-height:1.1!important;overflow:hidden!important}
+#autoFarmPanel label{margin:2px 0!important}
+}
+body.popup #mobile,body.popup #hud,body.popup #quest,body.popup #skillBar,body.popup #soundToggle,body.popup #settingsToggle,body.popup #gameMenuToggle,body.popup #miniMapToggle,body.popup #worldMapToggle,body.popup #autoCombatBtn,body.popup #autoFarmZoneBtn{visibility:hidden!important}

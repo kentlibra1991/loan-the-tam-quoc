@@ -1,0 +1,45 @@
+#skillBar{padding-top:18px}
+#mpTrack{position:absolute;left:0;right:0;top:0;height:13px;border:1px solid #6f9fd0;border-radius:7px;background:#0c1626e0;overflow:hidden}
+#mpFill{height:100%;width:100%;background:linear-gradient(90deg,#2b62c9,#5fb8ff)}
+#mpText{position:absolute;inset:0;font-size:8px;line-height:11px;text-align:center;font-weight:900;color:#eef7ff;text-shadow:0 1px 1px #000;white-space:nowrap}
+#buffRow{position:absolute;right:0;bottom:100%;margin-bottom:4px;display:flex;gap:4px;justify-content:flex-end;pointer-events:none}
+#buffRow span{white-space:nowrap;font-size:9px;font-weight:900;padding:2px 6px;border-radius:8px;border:1px solid #d8bb7d;background:#182638e0;color:#ffe8b4}
+.skillBtn{overflow:hidden;padding:0;touch-action:manipulation}
+.skillBtn .cdMask{background:linear-gradient(to top,#05090bd0 var(--cd,100%),#05090b55 var(--cd,100%))}
+.skillBtn.empty{border-style:dashed;opacity:.5}
+.skillBtn.ult{border-color:#ff9b52;box-shadow:0 0 9px #ff7a2e99}
+.knAnh{background:var(--anh) center/100% 100% no-repeat,radial-gradient(circle at 42% 40%,#a3341f,#5c1710 62%,#2a0a07)!important}
+.skillBtn .ico.knAnh{position:absolute;inset:0;border-radius:inherit}.skillBtn .ico.knAnh~small{text-shadow:0 0 3px #000,0 0 3px #000}
+.knBuff{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px}
+.knNho.knAnh{display:inline-block;width:24px;height:24px;border-radius:5px;vertical-align:middle}
+.skillBtn.nomp .ico{filter:grayscale(1) brightness(.6)}
+#gameMenuToggle.hasPoints::after,.gameMenuTab.hasPoints::after{content:"";display:inline-block;width:8px;height:8px;margin-left:5px;border-radius:50%;background:#ff5a4a;box-shadow:0 0 6px #ff5a4a}
+#skillList{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px;align-items:start}
+.skTree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.skCol{display:flex;flex-direction:column;gap:9px;padding:7px;border-radius:9px;background:#0c1724a8;border:1px solid #ffffff1c}
+.skColHead{text-align:center;color:var(--bc);font-weight:900;font-size:12px}.skColHead small{display:block;color:#aab8c4;font-size:10px;font-weight:600}
+.skNode{position:relative;display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:5px;border:1px solid #687687;border-radius:8px;background:#1a2938;color:#dbe4ec;text-align:left;font-family:inherit;cursor:pointer}
+.skNode:not(:last-child)::after{content:"";position:absolute;left:21px;top:100%;height:10px;width:2px;background:#687687}
+.skNode.learned{border-color:var(--bc);background:#2a3543}.skNode.learned::after{background:var(--bc)}
+.skNode.locked .skIcon,.skNode.locked .skName{opacity:.5}
+.skNode.ready{box-shadow:0 0 0 1px #7fe0a0,0 0 9px #7fe0a066}
+.skNode.selected{outline:2px solid #fff0c0;outline-offset:1px}
+.skIcon{flex:0 0 32px;height:32px;display:grid;place-items:center;font-size:19px;border-radius:7px;background:#25394b;border:1px solid #8e7549}
+.skNode.passive .skIcon{border-radius:50%}.skNode.ult .skIcon{border-color:#ff9b52;box-shadow:0 0 7px #ff7a2e88}
+.skName{min-width:0;font-size:11px;font-weight:800;line-height:1.2}.skName small{display:block;color:var(--bc);font-size:10px;margin-top:2px}
+.skSlotTag{position:absolute;right:-4px;top:-5px;min-width:16px;height:16px;border-radius:8px;background:#d7ad69;color:#20170d;font:900 10px/16px system-ui;text-align:center}
+.skSide{position:sticky;top:0;min-width:0}
+.skDetail{padding:10px;border-radius:9px;background:#101a27;border:1px solid var(--bc)}
+.skDetailHead{display:flex;gap:9px;align-items:center}.skDetailHead b{display:block;color:var(--bc);font-size:14px}.skDetailHead small{color:#c4ced7;font-size:10px}
+.skPips{display:flex;gap:4px;margin:9px 0}.skPips i{flex:1;height:5px;border-radius:3px;background:#3b4856}.skPips i.on{background:var(--bc)}
+.skDetail p{margin:0 0 7px;font-size:11px;line-height:1.45;color:#e6e0d0}.skDetail p.skNext{color:#8fe0a8}
+.skLearn,.skRespec{width:100%;min-height:38px;border:1px solid #ffe4a3;border-radius:7px;background:linear-gradient(#f0d18a,#b87a3d);color:#321c16;font-weight:900;font-size:11px;font-family:inherit}
+.skLearn:disabled{background:#3a4552;border-color:#5b6875;color:#c0cad3}
+.skSlotLabel{font-size:10px;color:#b9c5cf;margin:9px 0 5px}
+.skSlots{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.skSlots button{min-height:38px;border:1px solid #687687;border-radius:7px;background:#1a2938;color:#fff2c9;font-weight:900;font-size:12px;padding:0}
+.skSlots button.on{border-color:#ffe19b;background:#6a4d26}
+.skRespec{margin-top:8px;background:#3a2830;border-color:#8a5a5a;color:#ffc9bd}.skRespec:disabled{opacity:.4}
+@media(max-width:600px){
+ #skillList{grid-template-columns:minmax(0,1fr)}.skSide{order:-1;position:static}
+ .skCol{padding:5px}.skNode{flex-direction:column;gap:3px;text-align:center;padding:5px 2px}.skNode:not(:last-child)::after{left:50%}.skName{font-size:10px}
+}

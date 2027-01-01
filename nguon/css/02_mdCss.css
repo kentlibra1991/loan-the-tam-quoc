@@ -1,0 +1,85 @@
+#errWrap{z-index:9999!important}
+#mdTai,#mdMan{position:fixed;inset:0;z-index:8500;color:#f3e2c8;font-family:"GD Icon","Be Vietnam Pro",system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mdTai{z-index:8600;background:radial-gradient(ellipse at 50% 38%,#4c1d1a,#170e0f 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;transition:opacity .35s}
+#mdTai.xong{opacity:0;pointer-events:none}
+#mdTai img{width:min(440px,74vw);max-height:46vh;object-fit:contain}
+#mdThanh{width:min(360px,70vw);height:16px;padding:3px;background:#2e2424;border:3px solid #170e0f;box-shadow:0 0 0 2px #e09335}
+#mdThanh i{display:block;height:100%;width:6%;background:linear-gradient(#fad37e 0 50%,#bf712a 50%);transition:width .25s}
+#mdTai p{margin:0;max-width:460px;font-size:14px;line-height:1.5;color:#e6cfb2;text-wrap:balance}
+#mdMan{display:none;overflow:hidden;background:#170e0f}#mdMan.mo{display:block}
+#mdCanh{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mdMan button{font-family:"GD Icon","Grenze","Be Vietnam Pro",Georgia,serif;font-weight:700;cursor:pointer;color:#fff0d2;border:2px solid transparent;border-radius:0;background:none;border-image:var(--nut_lam) 16 fill/8px stretch;min-height:44px;padding:0 16px;font-size:16px;text-shadow:0 2px 0 #170e0f;touch-action:manipulation}
+#mdMan button:active{transform:translateY(2px);filter:brightness(.86)}
+#mdMan button:focus-visible{outline:2px solid #fff0d2;outline-offset:2px}
+@media(hover:hover){#mdMan button:hover{filter:brightness(1.14)}}
+#mdMan .chinh{border-image-source:var(--nut_do);color:#fad37e;font-size:24px;min-height:60px;min-width:240px;letter-spacing:.6px}
+.mdLop{position:absolute;inset:0;display:none;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.mdLop.mo{display:flex}
+#mdDe{flex-direction:column;align-items:center;justify-content:center;gap:12px;width:58%;right:auto}
+#mdDe img{width:min(460px,100%);max-height:44vh;object-fit:contain}
+#mdDe .chinh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 26px}
+#mdDe .chinh small{font:500 13px "GD Icon","Be Vietnam Pro",system-ui;color:#f3e2c8;letter-spacing:0;text-shadow:0 1px 0 #170e0f}
+#mdBan{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));font-size:12px;color:#e6cfb2;text-shadow:0 1px 2px #000}
+#mdTranh{flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer}
+#mdBang{width:min(720px,100%);padding:16px 22px 12px;border:2px solid transparent;border-image:var(--tam_da) 16 fill/8px stretch;font-weight:500;font-size:17px;line-height:1.5;color:#fff0d2;text-wrap:pretty}
+#mdBang p{margin:0;min-height:3em}#mdBang div{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:#c9ad97}
+#mdCham i{display:inline-block;width:8px;height:8px;margin-right:6px;background:#5a4945}#mdCham i.on{background:#fad37e}
+#mdMan .boQua{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));font-size:15px}
+#mdTen{align-items:flex-start;justify-content:center;overflow:auto;background:#120a0b8c}
+#mdTen form{margin:auto 0;width:min(440px,100%);padding:20px 22px;border:2px solid transparent;border-image:var(--tam_da) 16 fill/8px stretch;display:grid;grid-template-columns:1fr auto;gap:10px}
+#mdTen h2{grid-column:1/-1;margin:0;font:700 25px/1.15 "Grenze","Be Vietnam Pro",Georgia,serif;color:#fad37e;text-shadow:0 2px 0 #4c1d1a}
+#mdTen label{grid-column:1/-1;font-size:14px;line-height:1.45;color:#e6cfb2}
+#mdTen input{min-width:0;height:48px;padding:0 12px;border:2px solid #e09335;border-radius:0;background:#170e0f;color:#fff0d2;font:700 18px "Be Vietnam Pro",system-ui;-webkit-user-select:text;user-select:text;touch-action:auto}
+#mdTen input:focus{outline:2px solid #fad37e;outline-offset:1px}
+#mdTen .loi{grid-column:1/-1;min-height:1.3em;margin:0;font-size:13px;color:#ff9c86}#mdMan #mdTen .chinh{min-width:0;grid-column:1/-1;font-size:20px;min-height:52px}
+#mdChop{position:fixed;inset:0;z-index:8400;background:#fff6dc;opacity:0;pointer-events:none}#mdChop.den{background:#170e0f}
+/* Gợi ý và vòng sáng quanh nút cần bấm: dùng cho hướng dẫn và trận mở màn */
+#mdGoi{position:fixed;z-index:95;left:50%;top:max(96px,27%);transform:translateX(-50%);width:max-content;max-width:min(400px,calc(100vw - 32px));display:none;padding:9px 16px;border:2px solid transparent;border-image:var(--tam_da) 16 fill/8px stretch;color:#fff0d2;font:700 15px/1.4 "GD Icon","Be Vietnam Pro",system-ui;text-align:center;pointer-events:none;text-wrap:balance}
+#mdGoi button{pointer-events:auto;display:block;margin:2px auto -4px;min-height:36px;padding:0 12px;border:0;background:none;color:#c9ad97;font:500 13px "Be Vietnam Pro",system-ui;text-decoration:underline;touch-action:manipulation}
+#mdVong{position:fixed;z-index:94;display:none;pointer-events:none;border:4px solid #fad37e;border-radius:50%;box-shadow:0 0 0 3px #170e0f,0 0 18px 6px #fad37e99;animation:mdNhip .8s ease-in-out infinite alternate}
+@keyframes mdNhip{to{transform:scale(1.1);opacity:.65}}
+#mdBoTran{position:fixed;z-index:96;display:none;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-height:44px;padding:0 16px;border:2px solid transparent;border-radius:0;background:none;border-image:var(--nut_lam) 16 fill/8px stretch;color:#fff0d2;font:700 15px "Grenze","Be Vietnam Pro",serif;touch-action:manipulation}
+body.moMan #mdBoTran{display:block}
+body.moMan :is(#navRow,#phuBtn,#gameMenuToggle,#binhBar,#autoCot,#skillTrang,#interact,#xpTrack,#xpText,#level,#gold,#chatToggle,#chatLog,#help,#topLeft>#quest,#questBookBtn,#pbHud,#lenhTag){display:none!important}
+#mdTenHang{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:14px;color:#fff0d2}
+#mdTenHang button{min-height:40px;padding:0 14px;border:2px solid transparent;border-radius:0;background:none;border-image:var(--nut_lam) 16 fill/8px stretch;color:#fff0d2;font-weight:700}
+@media (orientation:portrait){#mdDe{width:100%;justify-content:space-between;padding-top:max(60px,8vh);padding-bottom:max(56px,9vh)}#mdDe img{max-height:30vh}#mdDe .duoi{margin-top:auto}#mdGoi{top:33%}#mdBang{margin-bottom:5vh}}
+@media (max-height:430px){#mdBang{padding:11px 18px 8px;font-size:16px}#mdBang p{min-height:0}#mdDe{gap:8px}#mdTen form{padding:12px 16px;gap:7px}#mdTen .loi:empty{display:none}}
+@media (prefers-reduced-motion:reduce){#mdVong{animation:none}}
+#mdDe .duoi{display:flex;flex-direction:column;align-items:center;gap:10px}
+body.moMan #hud{font-size:0!important}
+@media (orientation:landscape){#mdGoi{left:56%}body.moMan #mdGoi{left:39%;top:auto;bottom:max(16px,env(safe-area-inset-bottom));max-width:min(460px,42vw)}}
+/* ===== v6.16: trailer, màn tiêu đề mới, cỡ chữ ===== */
+:is(#dialogTitle,#dialogText,#dialogOptions,#toast,#mdCau,#mdThu .ruot,#mdCaiRuot>*,#menuPaneQuest>*,#menuPaneSystem>*,#menuPaneUi>*){zoom:var(--chuS,1)}#menuPaneSystem>#amBang,#mdCaiRuot>#amBang{zoom:var(--chuS,1)}
+#mdDe .phu3{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#mdDe .phu3 button{min-width:104px;padding:0 10px}
+#mdMan #mdTacGia{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;max-width:min(430px,calc(100vw - 96px));min-height:44px;padding:2px 4px;border:0;border-image:none;text-align:left;font:500 13px/1.3 "GD Icon","Be Vietnam Pro",system-ui;color:#e6cfb2;text-shadow:0 1px 2px #000}
+#mdTacGia b{display:block;font:700 16px/1.15 "Grenze","Be Vietnam Pro",serif;color:#fff0d2}
+:is(#mdTacGia,#mdThu) i{flex:none;display:grid;place-items:center;font:700 13px/1 "Grenze","Be Vietnam Pro",serif;text-align:center;color:#ffe9d0;background:#a3231c;border:2px solid #a3231c;outline:1.5px solid #ffe9d0;outline-offset:-4px;border-radius:3px;text-shadow:none}
+#mdTacGia i{width:40px;height:40px;transform:rotate(-4deg)}
+/* trailer */
+#mdTranh{padding-bottom:0;justify-content:flex-end}
+#mdBang{border:0;border-image:none;width:min(860px,100%);padding:0 6px max(18px,env(safe-area-inset-bottom));text-align:center}
+#mdBang p{font:600 25px/1.35 "Grenze","Be Vietnam Pro",Georgia,serif;color:#fff0d2;text-shadow:0 2px 0 #170e0f,0 0 14px #000;min-height:2.7em;display:block;text-wrap:balance}
+#mdCau span{opacity:0;transition:opacity .45s;white-space:pre-wrap}#mdCau span.hien{opacity:1}
+#mdBang div{margin-top:8px;min-height:20px;text-shadow:0 1px 2px #000}#mdBang .nhac{opacity:0;transition:opacity .4s}#mdTranh.du .nhac{opacity:1}
+#mdLogo{position:absolute;left:50%;top:9%;width:min(520px,78vw);max-height:42vh;object-fit:contain;transform:translateX(-50%);visibility:hidden}
+#mdTranh.cuoi #mdLogo{visibility:visible;animation:mdLogo .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes mdLogo{from{transform:translateX(-50%) scale(1.7);opacity:0}}
+/* hai bảng của màn tiêu đề */
+.mdPhu{background:#120a0bb8;align-items:center;justify-content:center;z-index:3}
+#mdCai .hop{width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;padding:12px 6px 10px 18px;border:2px solid transparent;border-image:var(--tam_da) 16 fill/8px stretch}
+#mdCai .dau{display:flex;align-items:center;justify-content:space-between;padding-right:12px}.mdPhu h2{margin:0;font:700 25px/1.15 "Grenze","Be Vietnam Pro",Georgia,serif;color:#fad37e;text-shadow:0 2px 0 #4c1d1a}
+#mdCaiRuot{overflow-y:auto;overscroll-behavior:contain;padding-right:12px;margin-top:6px;scrollbar-color:#bf712a #2e2424;scrollbar-width:thin;touch-action:pan-y}
+#mdCaiRuot .settingsRow button{flex:0 0 auto;padding:0 12px;min-width:92px}#mdCaiRuot .uiStep button{min-width:44px!important;padding:0}
+#mdThu .giay{width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#mdThu .ruot{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:20px 26px 18px;color:#3a2016;background:linear-gradient(90deg,#c9a468,#ecd9ac 7%,#f0dfb6 50%,#ecd9ac 93%,#c9a468);border-block:7px solid #7a4422;box-shadow:0 0 0 2px #170e0f,0 12px 30px #000a;font:500 15px/1.6 "GD Icon","Be Vietnam Pro",system-ui}
+#mdThu h2{color:#8a1f18;text-shadow:none;margin-bottom:8px}#mdThu p{margin:0 0 8px;text-wrap:pretty}
+#mdThu .ky{display:flex;justify-content:flex-end;align-items:center;gap:12px;text-align:right;line-height:1.3}#mdThu .ky b{font:700 19px/1.2 "Grenze","Be Vietnam Pro",serif}#mdThu i{width:54px;height:54px;font-size:16px;transform:rotate(-6deg)}
+#mdThu .dong{flex:none}
+@media (orientation:portrait){#mdMan #mdTacGia{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px))}#mdBan{right:50%;transform:translateX(50%);bottom:max(6px,env(safe-area-inset-bottom))}#mdDe{padding-bottom:max(100px,13vh)}#mdBang{margin-bottom:0;padding-bottom:max(44px,7vh)}#mdBang p{font-size:27px;min-height:5.4em}#mdLogo{top:12%}}
+@media (orientation:landscape){#mdDe{padding-bottom:58px}#mdDe img{max-height:40vh}}
+@media (max-height:430px){#mdDe .chinh{min-height:54px;font-size:22px}#mdBang{padding-bottom:max(8px,env(safe-area-inset-bottom))}#mdBang p{font-size:22px;min-height:2.7em}#mdBang div{margin-top:3px}#mdThu .ruot{padding:12px 24px 10px;font-size:14px;line-height:1.5}#mdThu p{margin-bottom:6px}#mdThu .giay{gap:6px}}
+@media (prefers-reduced-motion:reduce){#mdTranh.cuoi #mdLogo{animation:none}#mdCau span{transition:none}}
+#mdCai #soundToggle{position:static!important;inset:auto!important;width:auto!important;transform:none!important;font-size:14px!important}
+@media (max-height:430px){#mdThu .giay{width:min(690px,100%)}#mdThu .ruot{padding:9px 26px 8px;font-size:13.5px;line-height:1.42}#mdThu p{margin-bottom:4px}#mdThu h2{font-size:21px;margin-bottom:4px}#mdThu i{width:44px;height:44px;font-size:14px}}
+@media (orientation:landscape){#mdLogo{top:5%;max-height:33vh}}

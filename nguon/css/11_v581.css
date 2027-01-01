@@ -1,0 +1,198 @@
+/* Thanh HP, MP trong khung góc trái */
+#skillBar{padding-top:0}
+.hudBar{position:relative!important;inset:auto!important;width:100%;min-width:168px;height:15px!important;margin:3px 0;border:1px solid #d9b66b!important;border-radius:8px;background:#1a1218e0;overflow:hidden}
+.hudBar>div{height:100%;width:100%}#hpFill{background:linear-gradient(#ff7a62,#b52a2a)}#mpFill{background:linear-gradient(#6fc0ff,#2b62c9)}
+#hud .hudBar span{position:absolute;inset:0;font:900 10px/13px system-ui!important;text-align:center;color:#fff;text-shadow:0 1px 2px #000,0 0 2px #000;white-space:nowrap}
+#hpTrack.nguy{border-color:#ff6a55!important;box-shadow:0 0 8px #ff4a36}
+/* Nhiệm vụ một dòng */
+#questBody.gon{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#topLeft>#quest{align-items:center}
+#questBookBtn{min-width:36px;padding:0}
+.skTrangTen{margin:6px 0 3px;font-size:10px;font-weight:800;color:#c9b98a}
+#phuBtn{display:none}
+.skSlotTag{width:auto!important;min-width:16px;padding:0 4px;white-space:nowrap}
+/* Bảng Thiết lập: thẻ là cột biểu tượng bên trái */
+#gameMenuWindow{display:grid!important;grid-template:auto minmax(0,1fr)/68px minmax(0,1fr)}
+#gameMenuWindow>.gameMenuHeader{grid-column:1/-1}
+#gameMenuWindow>.gameMenuTabs{flex-direction:column;overflow:hidden auto;padding:6px 5px!important;gap:4px!important;border-right:1px solid #ffffff20}
+#gameMenuWindow .gameMenuTab{position:relative;flex:1 0 38px;max-height:58px;min-width:0;min-height:38px;padding:2px 0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9px!important;line-height:1.1;letter-spacing:-.2px}
+#gameMenuWindow .gameMenuTab i{font:400 17px/1.05 system-ui}
+#gameMenuWindow .gameMenuTab.hasPoints::after{position:absolute;right:5px;top:4px;margin:0}
+@media (pointer:coarse){
+ #gameMenuWindow>.gameMenuHeader{grid-area:1/1;padding:4px 5px 0!important;border:0;background:#0c1723}#gameMenuWindow>.gameMenuHeader b,#gameMenuClose span{display:none}
+ #gameMenuClose{width:100%;min-height:36px!important;padding:0!important;font-size:15px!important}
+ #gameMenuWindow>.gameMenuTabs{grid-area:2/1}#gameMenuWindow>.gameMenuBody{grid-area:1/2/3/3;min-height:0}
+ /* HUD gọn */
+ .hudBar{min-width:0}#xpTrack{width:100%!important}
+ #hud>b,#hud>b+br,#mapName,#mapName+br{display:none}
+ #topLeft>#hud{width:204px!important;max-width:none!important}#xpTrack{height:5px!important;margin:3px 0 1px}#xpText{font-size:9px!important;line-height:1.1}
+ #topLeft>#quest{width:min(300px,58vw);max-width:none!important;padding:3px 4px 3px 9px!important;font-size:11px!important}
+ #questBookBtn{min-height:32px}
+ /* Menu phụ ☰ */
+ #phuBtn{display:block;position:fixed;z-index:13;top:max(8px,var(--sat));right:calc(max(10px,var(--sar)) + 124px);width:44px;height:44px;border:1px solid #e4c47f;border-radius:7px;background:#182638ee;color:#ffe8b4;font-size:18px;font-weight:900;touch-action:manipulation}
+ #gameMenuToggle{width:116px;padding:0!important;touch-action:none}#phuBtn{touch-action:none}
+ /* Vùng chạm rộng hơn hình vẽ; hai nút không lấn vùng của nhau */
+ #phuBtn::before,#gameMenuToggle::before{content:"";position:absolute;inset:-14px -4px -10px}#phuBtn::before{left:-12px}#gameMenuToggle::before{right:-12px}
+ #phuBtn.nhan,#gameMenuToggle.nhan,#navRow button.nhan{filter:brightness(1.5)}
+ #navRow{display:none!important;position:fixed;z-index:62;top:calc(max(8px,var(--sat)) + 50px);right:max(10px,var(--sar));width:168px;max-width:none!important;flex-flow:column nowrap!important;align-items:stretch!important;gap:6px;padding:7px;border:1px solid #d8bb7d;border-radius:10px;background:#111c2bf5;box-shadow:0 8px 24px #000a}
+ #navRow.mo{display:flex!important}
+ #navRow button,#navRow #recallBtn{width:100%!important;height:44px!important;min-height:44px!important;margin:0;padding:0 12px!important;text-align:left;font-size:12px!important}
+ body.popup #navRow,body.popup #phuBtn{visibility:hidden!important}
+ /* Cụm chân mèo: --x, --y là khoảng cách từ góc dưới tới tâm nút, --d là cỡ nút */
+ #rightDock{position:relative;width:0;height:0}
+ #skillBar,#mobile .actions{display:contents!important}
+ #rightDock button{position:absolute;margin:0;pointer-events:auto;touch-action:none!important;width:calc(var(--d)*var(--bs))!important;height:calc(var(--d)*var(--bs))!important;right:calc((var(--x) - var(--d)/2)*var(--bs));bottom:calc((var(--y) - var(--d)/2)*var(--bs));left:auto;border-radius:50%;padding:0}
+ body.uiSwap #rightDock button{right:auto;left:calc((var(--x) - var(--d)/2)*var(--bs))}
+ #rightDock .cdMask{border-radius:50%}#rightDock .skillBtn small{right:0;left:0;bottom:2px;text-align:center;text-shadow:0 0 3px #000,0 0 3px #000}
+ #rightDock .skillBtn{--d:52px}#mobile #attack{--d:76px;--x:104px;--y:42px;font-size:calc(14px*var(--bs))}
+ #skill1{--x:204px;--y:42px}#skill2{--x:188px;--y:96px}#skill3{--x:145px;--y:135px}#skill4{--x:88px;--y:142px}
+ #rightDock #skillTrang{--d:42px;--x:26px;--y:146px}#skillTrang .ico{font-size:.8em}
+ #mobile #jump{--d:52px;--x:28px;--y:30px}#mobile #dodge{--d:50px;--x:28px;--y:90px}
+ #mobile #guard{--d:48px;--x:263px;--y:32px}#mobile #interact{--d:48px;--x:248px;--y:92px}
+ #mobile .act.active{filter:brightness(1.35)}
+ #buffRow{right:0;bottom:calc(172px*var(--bs));margin:0}body.uiSwap #buffRow{right:auto;left:0}
+ #pad{transition:opacity .15s;opacity:.75}#pad.dang{opacity:1;z-index:2}
+}
+@media (pointer:coarse) and (orientation:landscape){#phuBtn,#gameMenuToggle{top:max(12px,var(--sat))!important}}
+@media (pointer:coarse) and (orientation:landscape) and (max-width:700px){:root{--bs:min(var(--btnS),1.1)}#interactHint{bottom:150px}}
+@media (pointer:coarse) and (orientation:landscape){
+ #topLeft{grid-template-columns:auto auto}
+ .gameMenuPane{padding:6px 8px}
+}
+@media (pointer:coarse) and (orientation:portrait){
+ :root{--bs:min(var(--btnS),1.1)}
+ #mobile #guard{--x:203px;--y:154px}#mobile #interact{--x:148px;--y:194px}
+ #buffRow{bottom:calc(226px*var(--bs))}
+ #gameMenuWindow{grid-template-columns:58px minmax(0,1fr)}#gameMenuWindow .gameMenuTab{font-size:8px!important}
+ #topLeft>#hud{width:calc(min(196px*var(--hs),100vw - var(--chua,198px))/var(--hs))!important}
+}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:385px){:root{--bs:min(var(--btnS),1);--chua:124px}#gameMenuToggle{width:44px}#gameMenuToggle span{display:none}#phuBtn{right:calc(max(10px,var(--sar)) + 50px)}}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:350px){:root{--bs:.85}}
+/* Túi đồ v5.82: đồ đang mặc, chỉ số, túi, cửa sổ món đồ */
+#gameMenuWindow{position:relative}
+#menuPaneBag .bagLayout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+#menuPaneBag .bagSection{padding:8px 9px!important}
+#menuPaneBag .bagLabel{margin-bottom:6px;font-size:12px}
+.tuiDau{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#tuiCo{font-weight:600;color:#d5dde4}
+#boNhan{min-height:30px;padding:4px 10px;border:1px solid #ffcf4a88;border-radius:15px;background:#120d14;color:#ffe39a;font:700 11px system-ui}
+#menuPaneBag #equipmentGrid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
+#menuPaneBag #equipmentGrid>.equipSlot{position:relative;height:auto!important;min-height:92px!important;padding:4px 3px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden!important;font-size:10px!important;line-height:1.2!important}
+.equipSlot small{font-size:10px;color:#aab8c4}.equipSlot b{height:34px;display:grid!important;place-items:center}
+.equipSlot em{position:absolute;right:4px;top:3px;font:900 12px system-ui;color:#ffe08b;text-shadow:0 0 3px #000,0 0 3px #000}
+.equipSlot span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.equipSlot.selected{outline:2px solid #ffe19b}
+#tuiChiSo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 18px;font-size:12px;line-height:1.5}
+#tuiChiSo div{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}#tuiChiSo span{color:#aab8c4}#tuiChiSo b{color:#fff0ce}
+#menuPaneBag #bagQuickTools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;margin:0 0 7px!important}
+#menuPaneBag #bagQuickTools button{min-height:40px;padding:4px!important;border:1px solid #d8b66e;border-radius:8px;background:#2c3a4a;color:#fff0c7;font-weight:900;font-size:11px!important}
+#menuPaneBag #bagBestBtn{background:#285a41!important;border-color:#8de0a8!important}#menuPaneBag #bagSellAllBtn{background:#7a402a!important;border-color:#e0a56b!important}
+#bagFilterRow{flex-wrap:wrap;gap:6px!important}#bagFilterRow button{min-height:38px;padding:4px 11px;border:1px solid #5c6b7b;border-radius:19px;background:#1a2734;color:#d5dde4;font:700 12px system-ui}
+#bagFilterRow button.active{border-color:#ffd98a;background:#5a4526;color:#fff0ce}#bagFilterRow #bagFilter{flex:1 1 130px;min-width:0}
+#menuPaneBag #bagGrid{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:5px!important}
+.tuiTrong{grid-column:1/-1;padding:16px 4px;text-align:center;font-size:12px;color:#aab8c4}
+body:has(#monPop[style*=flex]) #toast{top:6px!important}
+.tuiPop,#quickSellConfirm{display:none;position:absolute;inset:0;z-index:45;background:#060b12d9;align-items:center;justify-content:center;padding:12px}#quickSellConfirm{z-index:50}
+.tuiHop{width:min(440px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px;padding:12px;border:2px solid #d6ad62;border-radius:13px;background:#182434;color:#f3e8cf;box-shadow:0 12px 40px #000b;font-size:13px}
+.tuiHopDau{display:flex;align-items:center;gap:10px}.tuiHopDau>div{flex:1;min-width:0}.tuiHopDau b{font-size:15px}
+.tuiHopDau button{width:42px;height:42px;flex:none;border:1px solid #8a6b6b;border-radius:8px;background:#4b3940;color:#fff;font-size:16px}
+#monAnh{flex:none;width:46px;text-align:center;font-size:30px}#monLoai{font-size:12px;color:#b8c4ce}
+.tuiHop #itemDetail,.boCuon{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0;border:0;background:none;font-size:12px}
+.monPhu{display:flex;flex-wrap:wrap;gap:2px 12px;margin-bottom:5px;color:#b8c4ce}
+#itemDetail table{width:100%;border-collapse:collapse;font-size:13px}#itemDetail th{font-size:11px;font-weight:600;color:#93a1ae;text-align:right;padding:2px 0}
+#itemDetail td{padding:3px 0;border-top:1px solid #ffffff14;text-align:right;white-space:nowrap}#itemDetail td:first-child{text-align:left;white-space:normal}
+.tuiHop .tang{color:#8fe0a8}.tuiHop .giam{color:#ff9f95}
+.monCanh{margin-top:6px;padding:6px;border-radius:6px;background:#3b2c10;color:#ffd98a}
+#monNut{flex:none}#monCh{padding:8px;border:1px solid #bd985c;border-radius:9px;background:#22303f}
+.chGia{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:12px}.chGia small{font-weight:400;color:#aab8c4}.chGia .thieu,.chGia .thieu small{color:#ff9f95}
+#chNut{width:100%;min-height:44px;margin:6px 0 4px;border:1px solid #e6c477;border-radius:8px;background:linear-gradient(#a87835,#65401f);color:#fff2c8;font-weight:900;font-size:13px}
+#chKetQua{min-height:17px;font-size:11px;line-height:1.5;color:#b8c4ce}#chKetQua.duoc{color:#8fe0a8;font-weight:900}#chKetQua.hong{color:#ffb3a0;font-weight:900}
+#monNut #itemActions{display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px}
+#monNut #itemActions button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 3px;border:1px solid #8294a8;border-radius:8px;background:#2c3c4d;color:#fff0ce;font-size:11px}
+#monNut #itemActions .mac{background:#285a41;border-color:#8de0a8}#monNut #itemActions .ban{background:#7a402a;border-color:#e0a56b}
+@media (max-width:600px),(orientation:portrait) and (pointer:coarse){
+ #tuiChiSo{grid-template-columns:repeat(2,minmax(0,1fr))}#menuPaneBag #bagGrid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ #menuPaneBag #bagQuickTools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menuPaneBag #equipmentGrid{gap:4px!important}#menuPaneBag #equipmentGrid>.equipSlot{min-height:58px!important}.equipSlot span{display:none}
+ #menuPaneBag #equipmentGrid small{font-size:8px;letter-spacing:-.4px;white-space:nowrap}#menuPaneBag .equipSlot em{top:auto;bottom:2px}
+}
+@media (max-height:480px){
+ #menuPaneBag #equipmentGrid>.equipSlot{min-height:56px!important}.equipSlot span{display:none}
+ #tuiChiSo{font-size:11px;line-height:1.35;gap:0 16px}.equipSlot em{top:auto;bottom:2px}
+ #menuPaneBag .bagLayout{gap:5px!important}#menuPaneBag .bagSection{padding:4px 8px!important}#menuPaneBag .bagLabel{margin-bottom:3px}#menuPaneBag #inventory,#menuPaneBag #bagWindow{padding:0!important}#menuPaneBag{padding-top:3px}
+ #menuPaneBag #bagQuickTools{margin-bottom:5px!important}#bagFilterRow{margin-bottom:5px!important}
+ .tuiPop{padding:6px}#monPop .tuiHop{width:min(720px,100%);display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);gap:6px 12px;padding:9px}
+ #monPop .tuiHopDau{grid-column:1/-1}#monPop #itemDetail{max-height:100%}
+}
+/* Đồ bộ có ảnh riêng (v5.84): bỏ lớp nhuộm vàng, nền theo màu bộ */
+.gold img.boAnh{filter:none}.bagSlot img.boAnh{height:min(32px,92%)!important}.equipSlot img.boAnh{height:34px!important}
+.bagSlot.bo_haclong,.equipSlot.bo_haclong,#monAnh.bo_haclong{background:radial-gradient(circle at 50% 42%,#8a3220,#1a0c0c 72%)}
+.bagSlot.bo_haclong{background:radial-gradient(circle at 50% 45%,#4e1a12,#120808 75%)}.bagSlot img.boAnh{filter:contrast(1.2) brightness(1.22)!important}
+#monAnh.bo_haclong{border-radius:8px;box-shadow:inset 0 0 0 1px #ffcf4a}
+.bagSlot.bo_thietve,.equipSlot.bo_thietve,#monAnh.bo_thietve{background:radial-gradient(circle at 50% 42%,#264a7a,#080e1a 75%)}
+.bagSlot.bo_thietve img.boAnh{filter:none!important}
+#monAnh.bo_thietve{border-radius:8px;box-shadow:inset 0 0 0 1px #ffcf4a}
+.bagSlot.bo_thaibinh,.equipSlot.bo_thaibinh,#monAnh.bo_thaibinh{background:radial-gradient(circle at 50% 42%,#6b4a1c,#17100a 75%)}
+.bagSlot.bo_thaibinh img.boAnh{filter:none!important}
+#monAnh.bo_thaibinh{border-radius:8px;box-shadow:inset 0 0 0 1px #ffcf4a}
+/* Đồ phe từ Sử Thi (v5.91) */
+.bagSlot img.boAnh.pheAnh{filter:none!important}
+.bagSlot.phe_shu,.equipSlot.phe_shu,#monAnh.phe_shu{background:radial-gradient(circle at 50% 42%,#3a5c28,#0c160a 75%)}
+.bagSlot.phe_wei,.equipSlot.phe_wei,#monAnh.phe_wei{background:radial-gradient(circle at 50% 42%,#2c4278,#0a0e1c 75%)}
+.bagSlot.phe_wu,.equipSlot.phe_wu,#monAnh.phe_wu{background:radial-gradient(circle at 50% 42%,#7a301c,#1a0c08 75%)}
+#monAnh.phe_shu,#monAnh.phe_wei,#monAnh.phe_wu{border-radius:8px}
+phe-o{position:relative;display:inline-block;line-height:0;max-width:100%;vertical-align:middle}phe-huy{position:absolute;left:-5px;top:calc(50% - 6px);width:12px;height:12px;background:center/contain no-repeat;pointer-events:none}
+.bagSlot.bo_tayluong,.equipSlot.bo_tayluong,#monAnh.bo_tayluong{background:radial-gradient(circle at 50% 42%,#6a6258,#161311 75%)}
+.bagSlot.bo_vodanh,.equipSlot.bo_vodanh,#monAnh.bo_vodanh{background:radial-gradient(circle at 50% 42%,#6d6033,#14120c 75%)}
+#monAnh.bo_vodanh{border-radius:8px;box-shadow:inset 0 0 0 1px #ffe08a}
+.bagSlot.bo_vodanh img.boAnh{filter:none!important}
+.bagSlot.bo_tanhoang,.equipSlot.bo_tanhoang,#monAnh.bo_tanhoang{background:radial-gradient(circle at 50% 42%,#7c4426,#1c0f0c 75%)}
+.bagSlot.bo_chutuoc,.equipSlot.bo_chutuoc,#monAnh.bo_chutuoc{background:radial-gradient(circle at 50% 42%,#7a2a18,#1c0c0a 75%)}
+#monAnh.bo_chutuoc{border-radius:8px;box-shadow:inset 0 0 0 1px #ff8a4a}
+.bagSlot.bo_chutuoc img.boAnh,.bagSlot.bo_tanhoang img.boAnh{filter:none!important}
+#monAnh.bo_tanhoang{border-radius:8px;box-shadow:inset 0 0 0 1px #ff9a52}
+.bagSlot.bo_kylan,.equipSlot.bo_kylan,#monAnh.bo_kylan{background:radial-gradient(circle at 50% 42%,#2f7d70,#0a1a1c 75%)}
+.bagSlot.bo_kylan img.boAnh{filter:none!important}
+#monAnh.bo_kylan{border-radius:8px;box-shadow:inset 0 0 0 1px #5fe0c0}
+.bagSlot.bo_tayluong img.boAnh{filter:none!important}
+#monAnh.bo_tayluong{border-radius:8px;box-shadow:inset 0 0 0 1px #ffcf4a}
+.bac1::after,.bac2::after,.bac3::after{content:"●";position:absolute;left:0;right:0;bottom:1px;text-align:center;font:700 6px/1 system-ui;letter-spacing:1px;color:#ffe08b;text-shadow:0 0 2px #000,0 0 2px #000;pointer-events:none}.bac2::after{content:"●●"}.bac3::after{content:"●●●"}
+.equipSlot.bac1::after,.equipSlot.bac2::after,.equipSlot.bac3::after{left:6px;right:auto;bottom:6px;font-size:7px}
+#monAnh.bac1::after,#monAnh.bac2::after,#monAnh.bac3::after{content:none}
+/* Viền trang bị (v5.92): đốm sáng theo cấp cường hóa */
+.coVien{position:relative;overflow:hidden!important}
+.coVien>:not(.vNen):not(.vTren){position:relative;z-index:1}
+.vNen,.vTren,.vTren>*{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.coVien>.vNen{z-index:0}.coVien>.vTren{z-index:2;overflow:hidden}
+.vNen.than{background:radial-gradient(75% 55% at 50% 100%,var(--c),transparent);opacity:.5}
+.vKhung{background:linear-gradient(135deg,#b8955a,#735026 30%,#40290f 70%,#86612f);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,5% 14%,5% 86%,14% 95%,86% 95%,95% 86%,95% 14%,86% 5%,14% 5%,5% 14%)}
+.vTren>.vChi{top:7%;left:7%;right:7%;bottom:7%;border:1px solid var(--c);opacity:calc(.4 + .4*var(--f))}
+.vTren>.vDom{top:2.5%;left:2.5%;right:2.5%;bottom:2.5%;opacity:calc((.45 + .45*var(--f))*var(--k))}
+/* ô trong túi: đốm đứng yên, lùi vào trong để không bị cắt */
+.vTren:not(.vDong)>.vDom{top:9%;left:9%}
+.vTren:not(.vDong)>.vDom.gPhai{left:91%;right:-73%}.vTren:not(.vDong)>.vDom.gDuoi{left:91%;right:-73%;top:91%;bottom:-73%}.vTren:not(.vDong)>.vDom.gGiua{left:50%;right:-32%}
+.vDom::before,.vDau::after{content:"";position:absolute;left:0;top:0;height:0;border-radius:50%;transform:translate(-50%,-50%);width:var(--w);padding-top:var(--w)}
+.vDom::before{--w:calc((18% + 20%*var(--f))*(.4 + .6*var(--k)));background:radial-gradient(closest-side,var(--h),var(--c) 45%,transparent)}
+.vDau::after{--w:calc(8% + 10%*var(--f));background:radial-gradient(closest-side,#fff 30%,transparent);opacity:var(--f)}
+.vDong .vDom{animation:vChay 6s linear infinite;animation-delay:var(--tre)}
+.vTren>.vLuot{background:linear-gradient(110deg,transparent 35%,var(--h) 50%,transparent 65%);opacity:.6;transform:translateX(-110%)}
+.vDong .vLuot{animation:vLuot 3.5s linear infinite;animation-delay:var(--tre)}
+.vTren>.vNgoc{top:1%;left:50%;right:auto;bottom:auto;width:9%;height:0;padding-top:9%;margin-left:-4.5%;background:var(--h);border:1px solid #d8b878;transform:rotate(45deg)}
+@keyframes vChay{0%{transform:translate(0,0)}25%{transform:translate(100%,0)}50%{transform:translate(100%,100%)}75%{transform:translate(0,100%)}100%{transform:translate(0,0)}}
+@keyframes vLuot{0%{transform:translateX(-110%)}26%,100%{transform:translateX(110%)}}
+.tatVien .vDom,.tatVien .vLuot{animation:none}
+@media (prefers-reduced-motion:reduce){.vDong .vDom,.vDong .vLuot{animation:none}}
+/* Chỗ đặt viền trong game: bọc riêng icon thành ô vuông, chữ và dấu nằm trên */
+.vO{display:grid;grid-template:100%/100%;place-items:center;line-height:0;border-radius:3px}
+.bagSlot>.vO{position:absolute;top:0;bottom:0;left:0;right:0;margin:auto;aspect-ratio:1;height:100%;max-width:100%;border-radius:4px}.bagSlot>.vO~*,.equipSlot.coV em{z-index:3}.bagSlot.coV::after{z-index:3}
+.bagSlot.coV,.equipSlot.coV{box-shadow:none!important}
+.equipSlot b>.vO{width:40px;height:40px}.equipSlot.coV b{height:40px}
+#monAnh>.vO{width:52px;height:52px}#monAnh.coV{width:52px;box-shadow:none}
+.bagSlot.coV>span{text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000}
+#lenhDo{display:none;position:fixed;z-index:5;right:max(8px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top,0px)) + 54px);padding:6px 9px;border-radius:8px;background:#0c1624b8;color:#e6f2ea;font:11px/1.45 system-ui;white-space:pre-line;pointer-events:none;max-width:min(230px,46vw)}@media (orientation:portrait){#lenhDo{top:calc(max(8px,env(safe-area-inset-top,0px)) + 144px)}}body.popup #lenhDo{visibility:hidden}
+#dhPane h4{margin:14px 0 6px;font-size:12px;color:#ffe3a4;letter-spacing:.04em}.dhDau{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.dhDau b{font-size:16px}.dhDau span,.dhMo{font-size:12px;color:#b9c6d2}.dhKe{font-size:12px;margin-top:6px;line-height:1.45}
+.dhThanh{height:7px;margin-top:6px;border-radius:4px;background:#ffffff1c;overflow:hidden}.dhThanh i{display:block;height:100%;background:#d7ad69}
+.dhHien{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12px}.dhHien span{flex:1 1 100%}.dhHien button{min-height:36px;padding:0 11px;border:1px solid #ffffff2e;border-radius:7px;background:#ffffff0d;color:#e6e9ee;font-size:12px}.dhHien button.chon{border-color:#e5bb71;background:#d7ad6930;color:#ffe3a4}
+.dhTu{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}.dhTu button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 5px;border:1px solid #ffffff24;border-radius:9px;background:#ffffff0a;color:#eef0f4;font:inherit;text-align:center}.dhTu button.chon{border-color:#e5bb71;background:#d7ad6926}
+.dhTu img{height:84px;width:auto;object-fit:contain}.dhTu b{font-size:12px}.dhTu small{font-size:11px;line-height:1.3;color:#b9c6d2}.dhTu .khoa img{filter:brightness(0) opacity(.55)}.dhTu .khoa b{color:#aab3be}
+#dhMung{display:none;position:fixed;z-index:70;left:50%;top:30%;transform:translateX(-50%);align-items:center;gap:12px;padding:6px 18px 6px 10px;border:1px solid #e5bb71;border-radius:12px;background:#1b1420;color:#f3ead8;pointer-events:none;max-width:90vw}#dhMung.hien{display:flex;animation:dhVao .25s ease-out}
+#dhMung img{height:62px}#dhMung small{display:block;font-size:11px;letter-spacing:.08em;color:#d9b877}#dhMung b{display:block;font-size:20px;color:#ffe3a4}#dhMung span{font-size:12px}@keyframes dhVao{from{opacity:0;transform:translate(-50%,8px)}}@media (prefers-reduced-motion:reduce){#dhMung.hien{animation:none}}
+#amThu{flex:0 0 auto;max-width:170px;min-height:44px;border:1px solid #e3c17b;border-radius:7px;padding:8px 10px;background:#182638;color:#fff0cb;font-weight:900;font-size:16px}

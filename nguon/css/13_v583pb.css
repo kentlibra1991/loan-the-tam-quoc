@@ -1,0 +1,20 @@
+#pbMo{margin-left:auto;margin-right:8px;min-height:42px;padding:0 14px!important;background:linear-gradient(#a87835,#65401f)!important;border:1px solid #e6c477!important;color:#fff2c8!important;touch-action:manipulation}
+#pbMo.khoa{opacity:.6;background:#3a4653!important}#pbMo.nhan,.nhan{filter:brightness(1.35)}
+#pbHud,#pbBoss{display:none;position:fixed;z-index:12;left:50%;transform:translateX(-50%)}
+#pbHud{top:max(8px,var(--sat));align-items:center;gap:6px;padding:0 0 0 10px;border:1px solid #d8bb7d88;border-radius:9px;background:#111c2be0;color:#ffe8b4;font-size:11px;font-weight:800;white-space:nowrap}
+#pbHud button{min-width:44px;height:40px;border:0;border-left:1px solid #d8bb7d66;background:none;color:#ffe08b;font-weight:900;font-size:12px;touch-action:none}#pbRuong{font-size:18px!important}#pbRoi{color:#ffb3a0!important}
+#pbBoss{top:calc(max(8px,var(--sat)) + 48px);width:min(330px,44vw);text-align:center;color:#ffe3ac;font-size:11px;font-weight:900;text-shadow:0 1px 3px #000;pointer-events:none}
+#pbBoss div{height:9px;margin-top:3px;border:1px solid #e5bb71;border-radius:5px;background:#2a1518;overflow:hidden}#pbBoss i{display:block;height:100%;background:linear-gradient(90deg,#c8372c,#ff9a4a)}
+body.popup #pbHud,body.popup #pbBoss{visibility:hidden}
+body.popup #bmThanh{visibility:hidden}@media(orientation:portrait) and (max-width:600px){#bmThanh{top:calc(104px + env(safe-area-inset-top))!important}}#toast{z-index:9100!important}body.bmht #quest,body.bmht #recallBtn,body.bmht #dungeonToggle,body.bmht #miniMapPanel{display:none!important}
+body.pb #quest,body.pb #recallBtn,body.pb #dungeonToggle,body.pb #miniMapPanel{display:none!important}
+#pbHang{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.pbThe{flex:0 0 min(400px,86%);padding:9px 11px;border:1px solid #d8bb7d;border-radius:10px;background:#1a2634;color:#e8e2d2;font-size:12px;line-height:1.45}
+.pbThe>b{color:#ffe3a4;font-size:14px}.pbThe.khoa{flex-basis:150px;opacity:.55;border-color:#5d6a78;background:#131b26}.pbThe em{display:block;margin-top:8px;color:#b8c4ce;font-weight:900}
+.pbKho{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0}
+.pbKho button{min-height:46px;padding:4px;border:1px solid #9b825d;border-radius:8px;background:linear-gradient(#3a4653,#202b38);color:#fff0ce;font-weight:900;font-size:12px;line-height:1.25;touch-action:pan-x pan-y}
+.pbKho button small{display:block;font-weight:600;font-size:10px;color:#c8d2da}.pbKho button.on{border-color:#ffe08b;background:linear-gradient(#8a3b30,#4d2226)}.pbKho button.khoa{opacity:.6}
+.pbKq{font-size:13px;line-height:1.7}.pbKq>b{font-size:15px}
+.langNut button.active{border-color:#ffe08b!important;background:linear-gradient(#8a3b30,#4d2226)!important}
+#langThe .gameMenuTab{min-width:0}
+@media (pointer:coarse) and (orientation:portrait){#pbHud{top:calc(max(8px,var(--sat)) + 116px);max-width:96vw;width:max-content;white-space:normal}#pbBoss{top:calc(max(8px,var(--sat)) + 168px);width:80vw}}

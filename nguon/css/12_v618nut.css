@@ -1,0 +1,42 @@
+/* v6.18: nút đánh hàng ngang và tự thu gọn khi Auto. Chỉ trên máy cảm ứng. Vị trí dùng lại --x, --y, --d của cụm chân mèo */
+#nutDai,#nutCham{display:none}
+@media (pointer:coarse){
+ #mobile{opacity:var(--nutA,1)!important}
+ #rightDock button{transition:opacity .25s,visibility 0s}
+ #nutDai{position:absolute;right:0;bottom:0;display:flex;flex-direction:row-reverse;gap:4px;opacity:0;transition:opacity .25s;pointer-events:none}
+ body.uiSwap #nutDai{right:auto;left:0;flex-direction:row}
+ #nutDai i{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:var(--tron_nen) center/100% 100% no-repeat;image-rendering:pixelated;font-style:normal}
+ #nutDai i.ult{background-image:var(--tron_ulti)}#nutDai i.trong{display:none}
+ #nutDai .ico{position:absolute;inset:13%;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}
+ #nutDai b{position:absolute;inset:13%;border-radius:50%;display:none;place-items:center;font:700 12px/1 var(--f-chu,system-ui);color:#fff0d2;text-shadow:0 1px 0 #170e0f,1px 0 0 #170e0f,-1px 0 0 #170e0f,0 -1px 0 #170e0f;background:linear-gradient(to top,#170e0fd0 var(--cd,100%),#170e0f66 var(--cd,100%))}
+ #nutDai i.cho b{display:grid}
+ /* Vùng chạm để gọi nút về: nằm dưới cần, bình thuốc và nút AUTO */
+ #nutCham{position:absolute;z-index:-1;right:0;bottom:0;width:calc(290px*var(--bs));height:calc(172px*var(--bs));pointer-events:auto;touch-action:none}
+ body.uiSwap #nutCham{right:auto;left:0}
+ body.nutGon #nutCham{display:block}
+ body.nutGon #nutDai{opacity:.9}
+ body.nutGon #rightDock button{opacity:0!important;visibility:hidden;pointer-events:none!important;transition:opacity .25s,visibility 0s .25s}
+ body.nutGon #buffRow{bottom:38px!important}
+ body.nutGon #pad:not(.dang){opacity:.28!important}
+}
+@media (pointer:coarse) and (orientation:portrait){
+ #nutCham{width:calc(190px*var(--bs));height:calc(222px*var(--bs))}
+ #nutDai{width:134px;flex-wrap:wrap-reverse}body.nutGon #buffRow{bottom:106px!important}
+}
+@media (pointer:coarse) and (orientation:landscape){
+ /* Từ góc phải sang trái: Đánh, Nhảy, Né, kỹ năng 1 đến 4. Đỡ, Nói, đổi trang là hàng nhỏ nằm trên */
+ body.nutNgang #mobile{--bs:min(var(--btnS),var(--bsN,1))}
+ body.nutNgang #mobile #attack{--d:76px;--x:38px;--y:38px}
+ body.nutNgang #mobile #jump{--d:52px;--x:108px;--y:26px}body.nutNgang #mobile #dodge{--d:52px;--x:165px;--y:26px}
+ body.nutNgang #skill1{--x:222px;--y:26px}body.nutNgang #skill2{--x:279px;--y:26px}body.nutNgang #skill3{--x:336px;--y:26px}body.nutNgang #skill4{--x:393px;--y:26px}
+ body.nutNgang #mobile #guard{--d:44px;--x:108px;--y:79px}body.nutNgang #mobile #interact{--d:44px;--x:165px;--y:79px}
+ body.nutNgang #rightDock #skillTrang{--d:44px;--x:222px;--y:79px}
+ body.nutNgang #nutCham{width:calc(420px*var(--bs));height:calc(102px*var(--bs))}
+ body.nutNgang #buffRow{bottom:calc(108px*var(--bs))}
+ /* Đồng hành hết chỗ thì tự lên hàng trên, bình thuốc vẫn sát nút AUTO */
+ body.nutNgang #binhBar{flex-wrap:wrap-reverse;max-width:var(--binhR,220px)}body.nutNgang.uiSwap #binhBar{justify-content:flex-end}
+ body.nutNgang #binhBar>.skillBtn{order:-1}
+ /* Lời nhắc NÓI nằm dưới chân nhân vật, trên hàng nút; lời hướng dẫn trận mở đầu nằm trên đầu quái */
+ body.nutNgang #interactHint{bottom:calc(max(12px,var(--sab)) + 54px*var(--bsH,1))}body.nutNgang.uiSwap #interactHint{left:54%}
+ body.nutNgang.moMan #mdGoi{top:138px;bottom:auto}
+}
