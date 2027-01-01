@@ -1,0 +1,20 @@
+#langOverlay{display:none;position:fixed;inset:0;z-index:35;background:#050a11d9;align-items:center;justify-content:center;padding:12px}
+#langWindow{width:min(760px,100%);height:min(620px,92dvh);display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(145deg,#27394a,#111d2b);border:2px solid #bd9b5c;border-radius:13px;box-shadow:0 14px 44px #000c;color:#ffedc8}
+#langVi{margin-left:auto;margin-right:10px;color:#ffe08b;font-weight:800;font-size:12px}
+#langBao{flex:none;min-height:30px;padding:7px 12px;font-size:12px;font-weight:900;line-height:16px;background:#0c1723}
+#langBody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px 14px;font-size:12px;line-height:1.5;-webkit-overflow-scrolling:touch}
+#langOverlay,#langOverlay *{touch-action:pan-x pan-y}
+:is(#langBody,#dhBody) .settingsRow small{max-width:420px}
+.langNut{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}.langNut.trai{justify-content:flex-start;margin:7px 0}
+:is(#langBody,#dhBody) .langNut button,:is(#langBody,#dhBody) .langChinh{min-height:44px;padding:0 13px;border:1px solid #d8bb7d;border-radius:8px;background:#2c4257;color:#ffe8b4;font-weight:900;font-size:12px}
+:is(#langBody,#dhBody) .langChinh{display:block;width:100%;margin-top:9px;background:linear-gradient(#a87835,#65401f);border-color:#e6c477;color:#fff2c8}:is(#langBody,#dhBody) .langNut .langChinh{flex:1;width:auto}
+:is(#langBody,#dhBody) .langChinh.do{background:linear-gradient(#a8413a,#5e1f22);border-color:#ff9a8a}
+.langLuoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:5px;margin:6px 0}.langLuoi .bagSlot{aspect-ratio:auto;height:46px;font-size:20px;color:#fff}.langLuoi .qDim{grid-column:1/-1;padding:8px 0}
+.langLuoi .bagSlot i{position:absolute;left:0;right:0;top:0;font:900 8px/11px system-ui;color:#17130e;background:#8fe0a8e6;border-radius:4px 4px 0 0}
+.langMoTa{margin-top:7px;padding:8px 10px;border:1px solid #9b825d66;border-radius:8px;background:#101923;color:#e8e2d2}
+.langHai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.langGhim{position:sticky;top:-8px;z-index:2;padding-bottom:4px;background:#1b2a39}
+#autoCot{display:flex;flex-direction:column;align-items:flex-start;gap:7px}body.uiSwap #autoCot{align-items:flex-end}
+#binhBar{display:flex;gap:6px;pointer-events:auto}#binhBar .skillBtn small{font-size:11px;font-weight:900;text-shadow:0 0 3px #000,0 0 3px #000}
+@media (pointer:coarse){#langOverlay{padding:var(--sat) var(--sar) var(--sab) var(--sal);background:#152130}#langWindow{width:100%;height:100%;border-radius:0;border:0}}
+@media (max-height:520px){#langWindow .gameMenuHeader{padding:3px 10px}#langThe{padding:3px 8px}#langBao{min-height:24px;padding:4px 12px}}

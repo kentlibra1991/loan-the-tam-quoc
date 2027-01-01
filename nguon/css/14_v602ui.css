@@ -1,0 +1,379 @@
+@font-face{font-family:"GD Icon";font-weight:100 900;src:url(@@anh/phong/f3.woff2@@) format("woff2");unicode-range:U+1F512,U+1F513,U+26A0,U+1F451,U+1F381,U+1F4B0,U+1FA99,U+1F525,U+1F30B,U+2604,U+1F409,U+1F432,U+1F338,U+2620,U+1F479,U+1F48D,U+1F4FF,U+1F462,U+1F97E,U+26D1,U+1F94B,U+1F455,U+1F9E4,U+2692,U+1F4C8,U+1F4CA,U+1F3C6,U+1F396,U+1F3C5,U+1F397,U+26A1,U+1F402,U+2665,U+1F319,U+1F4E6,U+1F9FA,U+1F476,U+1F42F,U+1F33F,U+1F340,U+1F38B,U+1F38D,U+1F4A0,U+1F537,U+1F9EA,U+1F376,U+1F3FA,U+1F30A,U+1F6A2,U+1F3D4,U+2728,U+2726,U+23F3,U+1F941,U+1F38F,U+1F361,U+1F7E1,U+1F7E2,U+1F4CD,U+2757,U+1F300,U+1F4A8,U+2694,U+1F5E1,U+1F531,U+1F6E1,U+1F4AC,U+2699,U+26ED,U+1F392,U+1F4DC,U+1F4CB,U+1F3EF,U+1F30F,U+1F3E0,U+1F3E1,U+1F5FA,U+21C4,U+262F,U+2328,U+1F984,U+2714,U+2715,U+2605,U+2606,U+25C6,U+25B2,U+25B6,U+2630,U+21C5,U+25BC,U+25C0,U+2713,U+2718,U+FE0F}
+@font-face{font-family:"Grenze";font-weight:600 900;font-display:swap;src:url(@@anh/phong/f4.woff2@@) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Grenze";font-weight:600 900;font-display:swap;src:url(@@anh/phong/f5.woff2@@) format("woff2");unicode-range:U+0020-002F,U+003A-00FF,U+2013-2014,U+2018-201D}
+@font-face{font-family:"Be Vietnam Pro";font-weight:100 500;font-display:swap;src:url(@@anh/phong/f6.woff2@@) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:100 500;font-display:swap;src:url(@@anh/phong/f7.woff2@@) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600 900;font-display:swap;src:url(@@anh/phong/f8.woff2@@) format("woff2");unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600 900;font-display:swap;src:url(@@anh/phong/f9.woff2@@) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201D,U+2022,U+2026,U+2212}
+@font-face{font-family:"GD So";font-weight:600 900;size-adjust:88%;src:url(@@anh/phong/f9.woff2@@) format("woff2");unicode-range:U+0030-0039}
+:root{
+--bien_do:url(@@anh/giao_dien/bien_do.png@@);
+--can:url(@@anh/giao_dien/can.png@@);
+--cham:url(@@anh/giao_dien/cham.png@@);
+--dao:url(@@anh/giao_dien/dao.png@@);
+--dao_p:url(@@anh/giao_dien/dao_p.png@@);
+--daucung:url(@@anh/giao_dien/daucung.png@@);
+--ic_bando:url(@@anh/giao_dien/ic_bando.png@@);
+--ic_binh_mau:url(@@anh/giao_dien/ic_binh_mau.png@@);
+--ic_binh_noi:url(@@anh/giao_dien/ic_binh_noi.png@@);
+--ic_danh:url(@@anh/giao_dien/ic_danh.png@@);
+--ic_do:url(@@anh/giao_dien/ic_do.png@@);
+--ic_doitrang:url(@@anh/giao_dien/ic_doitrang.png@@);
+--ic_dong:url(@@anh/giao_dien/ic_dong.png@@);
+--ic_donghanh:url(@@anh/giao_dien/ic_donghanh.png@@);
+--ic_farm:url(@@anh/giao_dien/ic_farm.png@@);
+--ic_giaodien:url(@@anh/giao_dien/ic_giaodien.png@@);
+--ic_hethong:url(@@anh/giao_dien/ic_hethong.png@@);
+--ic_kynang:url(@@anh/giao_dien/ic_kynang.png@@);
+--ic_menu:url(@@anh/giao_dien/ic_menu.png@@);
+--ic_ne:url(@@anh/giao_dien/ic_ne.png@@);
+--ic_nhanvat:url(@@anh/giao_dien/ic_nhanvat.png@@);
+--ic_nhay:url(@@anh/giao_dien/ic_nhay.png@@);
+--ic_nhiemvu:url(@@anh/giao_dien/ic_nhiemvu.png@@);
+--ic_noi:url(@@anh/giao_dien/ic_noi.png@@);
+--ic_thegioi:url(@@anh/giao_dien/ic_thegioi.png@@);
+--ic_them:url(@@anh/giao_dien/ic_them.png@@);
+--ic_tui:url(@@anh/giao_dien/ic_tui.png@@);
+--ic_vethon:url(@@anh/giao_dien/ic_vethon.png@@);
+--lancan:url(@@anh/giao_dien/lancan.png@@);
+--mai:url(@@anh/giao_dien/mai.png@@);
+--mai_nho:url(@@anh/giao_dien/mai_nho.png@@);
+--mang:url(@@anh/giao_dien/mang.png@@);
+--num:url(@@anh/giao_dien/num.png@@);
+--nut_da:url(@@anh/giao_dien/nut_da.png@@);
+--nut_do:url(@@anh/giao_dien/nut_do.png@@);
+--nut_lam:url(@@anh/giao_dien/nut_lam.png@@);
+--nut_vang:url(@@anh/giao_dien/nut_vang.png@@);
+--phuon:url(@@anh/giao_dien/phuon.png@@);
+--tam_chon:url(@@anh/giao_dien/tam_chon.png@@);
+--tam_da:url(@@anh/giao_dien/tam_da.png@@);
+--tam_mo:url(@@anh/giao_dien/tam_mo.png@@);
+--tron_do:url(@@anh/giao_dien/tron_do.png@@);
+--tron_lam:url(@@anh/giao_dien/tron_lam.png@@);
+--tron_nen:url(@@anh/giao_dien/tron_nen.png@@);
+--tron_ulti:url(@@anh/giao_dien/tron_ulti.png@@);
+--van_da:url(@@anh/giao_dien/van_da.png@@);
+--van_son:url(@@anh/giao_dien/van_son.png@@);
+}
+/* ===== BỘ GIAO DIỆN "TƯỜNG THÀNH" — mẫu v6.02: menu chính và HUD =====
+   Mái ngói vàng ở trên, dầm son và lam làm nút, đá chạm làm nền nội dung, lan can đá ở chân.
+   Khung là ảnh 9 mảnh: border-image tràn vào trong nên không làm đổi kích thước ô cũ. */
+:root{
+ --muc:#170e0f;--ngoc-nga:#fff0d2;--chu:#f3e2c8;--chu-mo:#c9ad97;--vang:#fad37e;--vang-dam:#e09335;--son:#87362d;--son-sang:#d8503c;--lam:#2f5359;--lam-sang:#9cc4bf;--duoc:#a9d6a0;--nguy:#ff9c86;
+ --f-tieude:"GD Icon","GD So","Grenze","Be Vietnam Pro",Georgia,serif;--f-chu:"GD Icon","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* --- Chữ --- */
+#topLeft,#mobile,#mobile button,#navRow,#navRow button,#gameMenuToggle,#phuBtn,#help,#toast,#bossHud,#bossNotice,#interactHint,#pbHud,#pbHud button,#pbBoss,#gameMenuOverlay,#gameMenuOverlay button,#gameMenuOverlay select,#dungeonToggle,#combatToast{font-family:var(--f-chu)}
+#hud>b,#gameMenuWindow .gameMenuHeader b,#gameMenuWindow .gameMenuTab,#gameMenuClose,#mobile .act,#autoCombatBtn,#gameMenuToggle,#navRow button,#bossName,#bossNotice,#pbBossTen,#pbRoi,#combatToast,.miniMapHead b,#dungeonToggle,#menuPaneCharacter .charHead b,#menuPaneCharacter h4,#menuPaneCharacter .dhDau b,#menuPaneCharacter .statRow>b,.skillBtn .cdMask{font-family:var(--f-tieude)!important;font-weight:700!important}
+/* --- Khung 9 mảnh dùng chung --- */
+#hud,#topLeft>#quest,#miniMapPanel,#navRow.mo,#toast,#interactHint,#pbHud,#mnO,#hkO,#buffRow span,#gameMenuOverlay .dhTu button,#gameMenuOverlay .dhDau,#mauStat{border-style:solid;border-color:transparent;border-radius:0!important;box-shadow:none;background:none!important}
+#hud,#topLeft>#quest,#miniMapPanel,#navRow.mo,#toast,#interactHint,#pbHud,#mnO,#hkO{border-image:var(--tam_da) 16 fill/8px stretch}
+#buffRow span{border-image:var(--tam_da) 16 fill/6px stretch}
+/* --- Nút --- */
+#gameMenuToggle,#phuBtn,#navRow button,#navRow #recallBtn,#questBookBtn,#autoCombatBtn,#dungeonToggle,#gameMenuClose,#menuPaneCharacter .statRow button,#menuPaneCharacter .dhHien button{border:2px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ngoc-nga)!important;text-shadow:0 2px 0 #170e0f80;letter-spacing:.3px;transition:none}
+#gameMenuToggle,#dungeonToggle,#gameMenuClose{border-image:var(--nut_do) 16 fill/8px stretch!important}
+#phuBtn,#navRow button,#navRow #recallBtn,#autoCombatBtn,#questBookBtn,#menuPaneCharacter .dhHien button{border-image:var(--nut_lam) 16 fill/8px stretch!important}
+#autoCombatBtn.active,#menuPaneCharacter .statRow button{border-image:var(--nut_vang) 16 fill/8px stretch!important;color:#3a160c!important;text-shadow:none}
+#menuPaneCharacter .dhHien button.chon{border-image:var(--nut_do) 16 fill/8px stretch!important;color:var(--vang)!important}
+#menuPaneCharacter .statRow button:disabled{border-image:var(--nut_da) 16 fill/8px stretch!important;color:#c9ad97!important;opacity:1}
+#recallBtn.cooling{border-image:var(--nut_da) 16 fill/8px stretch!important;opacity:1!important;color:var(--chu-mo)!important}
+:is(#gameMenuToggle,#phuBtn,#navRow button,#questBookBtn,#autoCombatBtn,#dungeonToggle,#gameMenuClose,#menuPaneCharacter .statRow button,#menuPaneCharacter .dhHien button):active:not(:disabled){transform:translateY(2px);filter:brightness(.86)}
+@media(hover:hover){:is(#gameMenuToggle,#navRow button,#questBookBtn,#autoCombatBtn,#dungeonToggle,#gameMenuClose,#menuPaneCharacter .statRow button,#menuPaneCharacter .dhHien button,#mobile .act,.skillBtn):hover:not(:disabled){filter:brightness(1.14)}}
+:is(#gameMenuOverlay,#navRow,#topLeft,#mobile) button:focus-visible,#gameMenuToggle:focus-visible,#phuBtn:focus-visible{outline:2px solid #fff0d2;outline-offset:2px}
+/* --- Icon điểm ảnh --- */
+.ic,#recallBtn::before,#questBookBtn::before,#gameMenuWindow .gameMenuTab i,#mobile .act::before,#skillTrang .ico,.skillBtn.empty[id^=skill] .ico,#binhBar .skillBtn .ico,#phuBtn::after{background:var(--i) center/100% 100% no-repeat!important;image-rendering:pixelated}
+.ic,#recallBtn::before{content:"";display:inline-block;width:20px;height:20px;flex:none;vertical-align:-5px;margin-right:5px}
+.ic-thegioi{--i:var(--ic_thegioi)}.ic-bando{--i:var(--ic_bando)}.ic-hethong{--i:var(--ic_hethong)}#recallBtn::before{--i:var(--ic_vethon)}
+/* ===== HUD góc trái ===== */
+#hud{padding:9px 12px 8px!important;border-width:2px!important;color:var(--chu);text-shadow:0 1px 0 #170e0f;width:auto}
+#hud>b{color:var(--vang);font-size:18px;line-height:1;letter-spacing:.4px;text-shadow:0 2px 0 #5f2c16}
+#mapName{color:var(--lam-sang);font-weight:700;font-size:11px}
+#hud #level{font-weight:700;color:var(--ngoc-nga)}#hud #gold{font-weight:700;color:var(--vang)}
+#hud .hudBar{height:20px!important;border:0!important;border-radius:0!important;background:none!important;overflow:visible!important;margin:3px 0;padding:4px 8px}
+#hud .hudBar::before{content:"";position:absolute;inset:0;border:0 solid transparent;border-image:var(--mang) 8 16 fill/4px 8px stretch}
+#hud .hudBar>div{position:relative;height:12px;transition:width .12s steps(3)}
+#hpFill{background:linear-gradient(#ff9a7a 0 17%,#e0452f 17% 67%,#96241f 67%)!important}
+#mpFill{background:linear-gradient(#a8dbe0 0 17%,#3f8f9e 17% 67%,#235863 67%)!important}
+#hud .hudBar span{inset:0!important;font:700 12px var(--f-chu)!important;font-variant-numeric:tabular-nums!important;line-height:19px!important;letter-spacing:.3px;text-shadow:0 1px 0 #170e0f,1px 0 0 #170e0f,-1px 0 0 #170e0f,0 -1px 0 #170e0f!important}
+#hpTrack.nguy{box-shadow:none!important}#hpTrack.nguy::before{animation:tNguy .7s steps(2,jump-none) infinite}
+@keyframes tNguy{to{filter:brightness(1.9) saturate(1.6)}}
+#xpTrack{width:100%!important;height:8px!important;border:2px solid var(--muc)!important;border-radius:0!important;background:#2e2424!important;box-shadow:0 0 0 0 #0000}
+#xpFill{background:linear-gradient(#fad37e 0 50%,#bf712a 50%)!important;box-shadow:none!important}
+#xpText{color:var(--chu-mo);font-variant-numeric:tabular-nums}
+#topLeft>#quest{padding:5px 6px 5px 11px!important;border-width:2px!important;color:var(--chu)}#questBody>b{color:var(--vang)!important}#topLeft .qDim{color:var(--chu-mo)}
+#questBookBtn{font-size:0!important;min-width:36px;padding:0!important;display:grid!important;place-items:center}#questBookBtn::before{content:"";width:20px;height:20px;--i:var(--ic_nhiemvu)}
+#navRow button{font-size:13px;padding:0 10px!important;white-space:nowrap}#navRow{align-items:center}
+#miniMapPanel{padding:9px!important;border-width:2px!important;color:var(--vang)}.miniMapHead{font-size:12px}.miniMapHead span,.miniMapLegend{color:var(--chu-mo)}#miniMapCanvas{border:0;border-radius:0}
+#gameMenuToggle{font-size:15px!important;color:var(--vang)!important;padding:0 16px!important;box-shadow:none}
+#gameMenuToggle.hasPoints::after,.gameMenuTab.hasPoints::after{width:14px!important;height:14px!important;border-radius:0!important;box-shadow:none!important;background:var(--cham) center/100% 100% no-repeat!important;image-rendering:pixelated}
+#gameMenuToggle.hasPoints::after{position:absolute;right:-5px;top:-5px;margin:0}
+#help{border:2px solid transparent;border-radius:0;background:none;border-image:var(--tam_mo) 16 fill/8px stretch;color:var(--chu);box-shadow:none;padding:9px 12px;font-size:11px}
+#toast,#interactHint{padding:11px 16px!important;color:var(--ngoc-nga);font-weight:700}
+#bossNotice{border:0 solid transparent;border-radius:0;background:none;border-image:var(--bien_do) 28 fill/14px stretch;padding:16px 24px;color:var(--vang);font-size:18px;line-height:1.2;text-shadow:0 2px 0 #2b1213}
+#combatToast{text-shadow:0 2px 0 #4c1d1a,2px 0 0 #4c1d1a,-2px 0 0 #4c1d1a,0 -2px 0 #4c1d1a;color:var(--vang)}
+/* ===== Thanh boss: một đoạn mái ngói, dưới treo tấm đá ===== */
+#bossHud,#pbBoss{border:0!important;border-radius:0!important;background:none!important;padding:24px 16px 9px!important;color:var(--chu);text-shadow:0 1px 0 #170e0f}
+#bossHud::before,#pbBoss::before{content:"";position:absolute;inset:10px 6px 0;z-index:-1;border:0 solid transparent;border-image:var(--tam_da) 16 fill/8px stretch}
+#bossHud::after,#pbBoss::after{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:var(--mai) center bottom/24px 40px repeat-x;image-rendering:pixelated}
+#bossName,#pbBossTen{display:block;color:var(--vang)!important;font-size:16px!important;line-height:1.1;letter-spacing:.4px;text-shadow:0 2px 0 #4c1d1a}
+#bossTrack,#pbBoss>div{position:relative;height:18px!important;border:0!important;border-radius:0!important;background:none!important;margin-top:4px;padding:4px 8px;overflow:visible!important}
+#bossTrack::before,#pbBoss>div::before{content:"";position:absolute;inset:0;border:0 solid transparent;border-image:var(--mang) 8 16 fill/4px 8px stretch}
+#bossFill,#pbBossMau{position:relative;height:10px!important;background:repeating-linear-gradient(90deg,#0000 0 calc(10% - 2px),#170e0f80 calc(10% - 2px) 10%),linear-gradient(#ffb38c 0 20%,#c8372c 20% 70%,#7a1d1b 70%)!important;transition:width .12s steps(3)}
+#bossSub{color:var(--chu-mo)!important;font-size:11px!important;font-variant-numeric:tabular-nums}
+#pbHud{border-width:2px!important;padding:2px 4px 2px 12px;color:var(--chu)}#pbHud button{border-left:2px solid #5a4945}
+/* ===== Cụm nút đánh: đầu ngói tròn ===== */
+#mobile .act,#mobile .act.alt{border:0;border-radius:50%;background:var(--tron_lam) center/100% 100% no-repeat;image-rendering:pixelated;box-shadow:none;color:var(--ngoc-nga);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;font-size:calc(12px*var(--bs));letter-spacing:.2px;text-shadow:0 1px 0 #170e0f,1px 0 0 #170e0f,-1px 0 0 #170e0f,0 -1px 0 #170e0f}
+#mobile #attack{background-image:var(--tron_do);color:var(--vang)}
+#mobile .act::before{content:"";width:calc(20px*var(--bs));height:calc(20px*var(--bs));margin-bottom:calc(-1px*var(--bs))}
+#attack::before{--i:var(--ic_danh)}#jump::before{--i:var(--ic_nhay)}#guard::before{--i:var(--ic_do)}#dodge::before{--i:var(--ic_ne)}#interact::before{--i:var(--ic_noi)}
+#mobile .act:active,#mobile .act.active{transform:translateY(2px);filter:brightness(1.3)}
+.skillBtn{border:0!important;border-radius:0;background:none;border-image:var(--tam_da) 16 fill/8px stretch!important;box-shadow:none!important;color:var(--ngoc-nga)}
+.skillBtn.ult{border-image-source:var(--tam_chon)!important}
+.skillBtn.empty{opacity:.78}
+.skillBtn .ico.knAnh{inset:5px;border-radius:0}.skillBtn .cdMask{inset:5px;border-radius:0;font-size:calc(17px*var(--bs));color:var(--ngoc-nga);text-shadow:0 1px 0 #170e0f,1px 0 0 #170e0f,-1px 0 0 #170e0f,0 -1px 0 #170e0f;background:linear-gradient(to top,#170e0fd8 var(--cd,100%),#170e0f66 var(--cd,100%))}
+.skillBtn small{right:7px;bottom:4px;font-family:var(--f-chu);font-size:10px;font-weight:700;color:var(--vang);text-shadow:0 1px 0 #170e0f,1px 0 0 #170e0f,-1px 0 0 #170e0f,0 -1px 0 #170e0f!important}
+#skillTrang .ico,.skillBtn.empty[id^=skill] .ico,#binhBar .skillBtn .ico{position:absolute;inset:0;margin:auto;font-size:0!important}
+#skillTrang .ico{width:50%;height:50%;top:-5px;--i:var(--ic_doitrang)}.skillBtn.empty[id^=skill] .ico{width:42%;height:42%;--i:var(--ic_them);opacity:.55}
+#binhBar .skillBtn .ico{width:64%;height:64%;top:-3px}#binh_hp .ico{--i:var(--ic_binh_mau)}#binh_mp .ico{--i:var(--ic_binh_noi)}
+#pad{border:0;background:var(--can) center/100% 100% no-repeat;image-rendering:pixelated;box-shadow:none}#knob{border:0;background:var(--num) center/100% 100% no-repeat;image-rendering:pixelated;box-shadow:none}
+#autoCombatBtn{font-size:15px!important;min-width:104px;padding:0 14px!important}
+#buffRow span{padding:4px 8px;font-size:10px;color:var(--ngoc-nga)}#mnO,#hkO{border-width:2px;padding:4px 8px}
+/* ===== MENU CHÍNH ===== */
+#gameMenuOverlay{background:#120a0be0}
+#gameMenuWindow{border:0!important;border-radius:0;box-shadow:none;background:var(--van_da) 0 0/96px;image-rendering:pixelated;color:var(--chu);grid-template:auto minmax(0,1fr)/86px minmax(0,1fr);overflow:visible!important;width:min(820px,calc(100vw - 72px));height:min(600px,calc(100dvh - 118px));transform:translateY(8px)}
+#gameMenuWindow>.gameMenuHeader{position:relative!important;justify-content:center;min-height:58px;padding:0 10px!important;border:0;background:var(--daucung) 0 0/56px 18px repeat-x,var(--van_son) 0 0/96px;image-rendering:pixelated;border-bottom:4px solid var(--muc)}
+#gameMenuWindow>.gameMenuHeader b{position:relative;z-index:3;margin-top:-26px;padding:13px 30px 14px;border:0 solid transparent;border-image:var(--bien_do) 28 fill/14px stretch;color:var(--vang);font-size:25px;line-height:1.1;letter-spacing:1px;text-shadow:0 2px 0 #2b1213}
+#gameMenuWindow>.gameMenuHeader b .ic{display:none}
+#gameMenuClose{position:absolute;right:12px;bottom:7px;min-height:36px!important;padding:0 14px!important;font-size:14px}
+.maiNha{position:absolute;pointer-events:none;image-rendering:pixelated;z-index:2;left:-30px;right:-30px;bottom:calc(100% - 4px);height:60px;background:var(--dao) left bottom/52px 60px no-repeat,var(--dao_p) right bottom/52px 60px no-repeat}
+.maiNha::after{content:"";position:absolute;left:51px;right:51px;bottom:4px;height:40px;background:var(--mai) center bottom/24px 40px repeat-x}
+.lanCan{position:absolute;pointer-events:none;image-rendering:pixelated;z-index:2;left:-16px;right:-16px;top:calc(100% - 6px);height:40px;background:var(--lancan) center top/88px 40px repeat-x}
+#gameMenuWindow>.gameMenuTabs{background:var(--van_son) 0 0/96px!important;image-rendering:pixelated;border:0;border-right:4px solid var(--muc);padding:8px 5px!important;gap:2px!important;scrollbar-width:none}
+#gameMenuWindow .gameMenuTab{border:0!important;border-radius:0;background:none;color:#e6c3a4;font-size:12px!important;line-height:1!important;letter-spacing:0;max-height:64px;gap:3px;flex-basis:40px;text-shadow:0 1px 0 #2b1213}
+#gameMenuWindow .gameMenuTab i{font-size:0!important;width:28px;height:28px;flex:none}
+#gameMenuWindow .gameMenuTab.active{color:var(--vang);border-image:var(--phuon) 16 20 28 20 fill/8px 10px 14px 10px stretch!important;padding-bottom:8px!important}
+@media(hover:hover){#gameMenuWindow .gameMenuTab:not(.active):hover{background:#4c1d1a}}
+[data-menu-tab=character] i{--i:var(--ic_nhanvat)}[data-menu-tab=quest] i{--i:var(--ic_nhiemvu)}[data-menu-tab=skills] i{--i:var(--ic_kynang)}[data-menu-tab=companion] i{--i:var(--ic_donghanh)}[data-menu-tab=farm] i{--i:var(--ic_farm)}[data-menu-tab=bag] i{--i:var(--ic_tui)}[data-menu-tab=ui] i{--i:var(--ic_giaodien)}[data-menu-tab=system] i{--i:var(--ic_hethong)}
+.gameMenuBody{background:none}.gameMenuPane{padding:14px 16px 18px;scrollbar-color:#bf712a #2e2424;scrollbar-width:thin}
+#gameMenuWindow.vao{animation:tMo .2s steps(5) both}@keyframes tMo{from{clip-path:inset(-70px -40px 100% -40px)}to{clip-path:inset(-70px -40px -50px -40px)}}
+/* --- Thẻ Nhân vật --- */
+#menuPaneCharacter #charPanel{color:var(--chu)}
+#menuPaneCharacter .charHead b,#menuPaneCharacter h4{color:var(--vang);font-size:19px;line-height:1.2;letter-spacing:.5px}
+#menuPaneCharacter h4{margin:18px 0 8px;display:flex;align-items:center;gap:10px}#menuPaneCharacter h4::after{content:"";flex:1;height:4px;background:linear-gradient(#bf712a 0 50%,#170e0f 50%)}
+#menuPaneCharacter #charSummary{color:var(--chu);font-size:12px;line-height:1.6;margin-bottom:10px}
+#menuPaneCharacter .statRow{grid-template-columns:1fr auto 48px;gap:12px;padding:6px 8px 6px 14px!important;margin-bottom:6px;border:2px solid transparent;border-image:var(--tam_da) 16 fill/8px stretch;font-size:13px;font-weight:700}
+#menuPaneCharacter .statRow>b{color:var(--vang);font-size:20px;line-height:1;white-space:nowrap}
+#menuPaneCharacter .statRow button{min-height:36px;font-size:18px;line-height:1;padding:0;font-family:var(--f-chu)}
+#menuPaneCharacter .statFoot{color:var(--chu-mo);font-size:11px}
+#menuPaneCharacter .dhDau{padding:10px 14px;border-width:2px;border-image:var(--tam_da) 16 fill/8px stretch;align-items:center}
+#menuPaneCharacter .dhDau b{font-size:20px;line-height:1.1}#menuPaneCharacter .dhDau span,#menuPaneCharacter .dhMo{color:var(--chu-mo)}
+#menuPaneCharacter .dhHien button{min-height:40px;padding:0 14px;font-size:12px;font-weight:700}
+#menuPaneCharacter .dhThanh{height:12px;border-radius:0;background:var(--muc);padding:2px}#menuPaneCharacter .dhThanh i{background:linear-gradient(#fad37e 0 50%,#bf712a 50%)}
+#menuPaneCharacter .dhTu{gap:8px;grid-template-columns:repeat(auto-fill,minmax(106px,1fr))}
+#menuPaneCharacter .dhTu button{border-width:2px;border-image:var(--tam_mo) 16 fill/8px stretch;padding:10px 8px;color:var(--chu);cursor:pointer}#menuPaneCharacter .dhTu button.chon{border-image:var(--tam_chon) 16 fill/8px stretch}
+#menuPaneCharacter .dhTu small{color:var(--chu-mo)}#menuPaneCharacter .dhTu button.chon small{color:var(--vang)}#menuPaneCharacter .dhTu .khoa b{color:#d9bda5}
+/* ===== Cảm ứng ===== */
+@media (pointer:coarse){
+ #topLeft>#hud{padding:7px 10px 6px!important}
+ #hud .hudBar{height:18px!important;margin:2px 0;padding:4px 8px}#hud .hudBar>div{height:10px}#hud .hudBar span{line-height:17px!important;font-size:11px!important}
+ #xpTrack{height:7px!important}
+ #topLeft>#quest{padding:3px 4px 3px 11px!important}
+ #gameMenuToggle{display:flex;align-items:center;justify-content:center;padding:0!important;font-size:14px!important}
+ #phuBtn{font-size:0!important}#phuBtn::after{content:"";position:absolute;inset:0;margin:auto;width:24px;height:24px;--i:var(--ic_menu)}
+ #navRow{border:2px solid transparent;background:none;box-shadow:none;padding:12px}
+ #navRow button,#navRow #recallBtn{font-size:14px!important}
+ #rightDock .skillBtn{border-image:none!important;background:var(--tron_nen) center/100% 100% no-repeat;image-rendering:pixelated;border-radius:50%}
+ #rightDock .skillBtn.ult{background-image:var(--tron_ulti)}
+ #rightDock .skillBtn .ico.knAnh,#rightDock .cdMask{inset:13%;border-radius:50%}
+ #rightDock .skillBtn small{bottom:1px}
+ #mobile #attack{font-size:calc(17px*var(--bs))}#mobile #attack::before{width:calc(32px*var(--bs));height:calc(32px*var(--bs))}
+ #pad{opacity:.85}
+ #bossHud,#pbBoss{padding:20px 14px 7px!important}#bossHud::after,#pbBoss::after{height:16px}#bossName,#pbBossTen{font-size:14px!important}#bossSub{font-size:10px!important}
+ /* Menu toàn màn hình: chỉ giữ hàng đầu ngói, bỏ đầu đao và lan can */
+ #gameMenuOverlay{background:#231312}
+ #gameMenuWindow{width:100%;height:100%!important;transform:none;grid-template:auto minmax(0,1fr)/80px minmax(0,1fr);padding-top:18px}
+ .lanCan{display:none}.maiNha{left:0;right:0;top:0;bottom:auto;height:20px;background:none}.maiNha::after{left:0;right:0;bottom:0;height:20px}
+ #gameMenuWindow>.gameMenuHeader{min-height:0;padding:6px 6px 2px!important;border:0;border-right:4px solid var(--muc);background:var(--van_son) 0 0/96px}
+ #gameMenuClose{position:static;font-size:0!important;min-height:38px!important}#gameMenuClose::before{content:"";display:block;margin:auto;width:22px;height:22px;background:var(--ic_dong) center/100% 100% no-repeat;image-rendering:pixelated}
+ #gameMenuWindow>.gameMenuTabs{padding:4px 4px 8px!important}
+ #gameMenuWindow .gameMenuTab i{width:24px;height:24px}
+ .gameMenuPane{padding:10px 12px 14px}
+ #menuPaneCharacter .statRow button{min-height:40px}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){#gameMenuWindow .gameMenuTab{gap:1px;flex-basis:34px;min-height:34px;font-size:11px!important}#gameMenuWindow .gameMenuTab i{width:20px;height:20px}#gameMenuWindow .gameMenuTab.active{padding-bottom:5px!important}
+ #menuPaneCharacter #charPanel{display:grid!important;grid-template-columns:1fr 1fr;column-gap:8px}#charPanel>:not(.statRow){grid-column:1/-1}#bossHud{width:230px!important}}
+@media (pointer:coarse) and (orientation:portrait){#gameMenuWindow{grid-template-columns:70px minmax(0,1fr)}#gameMenuWindow .gameMenuTab{font-size:11px!important}#mobile .act{font-size:calc(11px*var(--bs))}}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:385px){#gameMenuToggle .ic{margin:0}}
+@media (prefers-reduced-motion:reduce){#gameMenuWindow.vao,#hpTrack.nguy::before{animation:none}#hud .hudBar>div,#bossFill,#pbBossMau{transition:none}}
+#chatToggle::before{content:"";display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-right:5px;background:var(--ic_noi) center/100% 100% no-repeat;image-rendering:pixelated}
+/* Điện thoại ngang: ô nhiệm vụ không giãn theo bản đồ nhỏ, biển báo boss không đè ô nhiệm vụ */
+#topLeft>#quest{align-self:start}
+@media (pointer:coarse) and (orientation:landscape){#bossNotice{left:calc(50% + 26px);font-size:16px;padding:14px 20px}}
+@media (pointer:coarse) and (orientation:landscape) and (max-width:700px){#bossNotice{top:46%;left:50%}}
+@media (pointer:coarse) and (orientation:portrait){#bossNotice{top:calc(max(8px,var(--sat)) + 326px);font-size:16px;padding:14px 18px}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){#gameMenuWindow .gameMenuTab i{width:18px;height:18px}#gameMenuWindow .gameMenuTab.active{border-image-width:6px 10px 9px 10px!important;padding:0 0 7px!important}}
+/* ===== PHẦN 2 — các màn hình còn lại, dùng chung khung, nút và màu của phần 1 =====
+   Đỏ: việc chính hoặc mục đang chọn · Vàng: đang bật · Lam: việc phụ · Đá: khóa, chưa dùng được */
+:is(#gameMenuOverlay,#langOverlay,#worldMapOverlay,#dialog,#bmBang,#chatBar,#errBox) :is(button,select,input){font-family:var(--f-chu)}
+#langOverlay,#worldMapOverlay,#dialog,#bmBang,#chatBar,#chatLog,#lenhDo,#lenhTag,#dhMung,#status,#errWrap,#bmThanh,#rotateHint{font-family:var(--f-chu)!important}
+/* --- Tiêu đề --- */
+:is(.qHead,.bagLabel>span:first-child,.skillHead,.skColHead,.skDetailHead b,.dhMang>b,.pbThe>b,.pbKq>b,.dhNang>b,.langMoTa>b,.qTitle>b,.qCard>b,#monTen,.tuiHopDau b,#quickSellTitle,#dialogTitle,#errBox h2,.worldRegion b,.worldMapHeader b,#langTen,.bmTrai b,.bmThe b,#dhMung b,.settingsRow b){font-family:var(--f-tieude)!important;font-weight:700;letter-spacing:.3px}
+:is(.qHead,.skillHead,#menuPaneBag .bagLabel){color:var(--vang);font-size:17px!important;line-height:1.25;letter-spacing:.5px}
+.qHead{margin:16px 0 8px;display:flex;align-items:center;gap:10px}.qHead::after{content:"";flex:1;height:4px;background:linear-gradient(#bf712a 0 50%,#170e0f 50%)}
+.settingsRow b{color:var(--ngoc-nga)!important;font-size:16px!important;line-height:1.25}
+.settingsRow small{color:var(--chu-mo)!important}
+.settingsRow{border-top:2px solid var(--muc)!important;box-shadow:inset 0 2px 0 #5a4945;padding:12px 2px!important}.settingsRow:first-child{border-top:0!important;box-shadow:none}
+.qDim,.bagNote,.langGhi,.monPhu,#monLoai,#chKetQua,.chGia small,#tuiChiSo span,.equipSlot small,#tuiCo,#bagAuto,.skSlotLabel,.skDetailHead small,.dhO small,.skTrangTen{color:var(--chu-mo)!important}
+.qOk,#chKetQua.duoc,.tang,.skDetail p.skNext{color:var(--duoc)!important}.qNo,#chKetQua.hong,.giam,.chGia .thieu,.chGia .thieu small{color:var(--nguy)!important}
+.qReward,.dhVi,#langVi,.dhHieu,.monCanh,.bmTien{color:var(--vang)!important}
+/* --- Nút --- */
+:is(#gameMenuWindow .gameMenuBody button:not(.skNode,.bagSlot,.equipSlot,.dhTu button,.gameMenuTab),.tuiPop button,#quickSellConfirm button,#langBody button:not(.bagSlot),#langWindow>.gameMenuHeader button,#worldMapClose,#pbMo,#dialog button,#chatGui,#chatToggle,#errBox button,.bmTat,.bmNuts button,#bmThanh button):not(#k1){border:2px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-image:var(--nut_lam) 16 fill/8px stretch!important;color:var(--ngoc-nga)!important;text-shadow:0 1px 0 #170e0f;font-weight:700!important;transition:none;cursor:pointer}
+:is(#dialogOptions .qOpt,.bmNuts button,.skLearn,#chNut,#monNut .mac,#menuPaneBag #bagBestBtn,.langChinh,#langWindow>.gameMenuHeader button,#worldMapClose,#pbMo,#chatGui,#quickSellConfirmBtn,#reload,.tuiHopDau [data-dong],#dialog #dialogX,.bmTat,#khoHang button.on,.pbKho button.on,.dhThe button.active,.langNut button.active,#bagFilterRow button.active,.qCard button.active,#autoZones button.active,.skSlots button.on):not(#kho0){border-image-source:var(--nut_do)!important;color:var(--vang)!important}
+:is(.settingsRow button.active,#autoFarmSwitch.active,.settingsRow .langNut button.active):not(#kho0):not(#k1){border-image-source:var(--nut_vang)!important;color:#3a160c!important;text-shadow:none}
+:is(#menuPaneBag #bagSellAllBtn,#monNut .ban,.skRespec,#gameMenuWindow .settingsRow button.do):not(#kho0){color:#ffc3b3!important}
+:is(.gameMenuBody button:disabled:not(.skNode,.bagSlot,.equipSlot),#langBody button:disabled,.bmNuts button:disabled,.khoa:is(#khoHang button,.pbKho button),#pbMo.khoa,#chNut:disabled,.skLearn:disabled,.skRespec:disabled,#autoZones button:disabled):not(#kho0):not(#k1):not(#k2){border-image-source:var(--nut_da)!important;color:#d6bca8!important;opacity:1!important;cursor:default}
+:is(#gameMenuWindow .gameMenuBody,.tuiPop,#quickSellConfirm,#langWindow,#worldMapWindow,#dialog,#chatBar,#errBox,#bmBang,#bmThanh) button:active:not(:disabled){transform:translateY(2px);filter:brightness(.86)}
+@media(hover:hover){:is(#gameMenuWindow .gameMenuBody,.tuiPop,#quickSellConfirm,#langWindow,#worldMapWindow,#dialog,#chatBar,#errBox,#bmBang,#bmThanh) button:hover:not(:disabled){filter:brightness(1.12)}}
+:is(#langOverlay,#worldMapOverlay,#dialog,#chatBar,#errBox,#bmBang,#bmThanh,.tuiPop,#quickSellConfirm) button:focus-visible{outline:2px solid #fff0d2;outline-offset:2px}
+.uiStep button{font-size:20px!important;line-height:1}.uiStep span{color:var(--vang);font-weight:700;font-variant-numeric:tabular-nums}
+:is(.langChinh,.skLearn,#chNut,#quickSellConfirmBtn){font-size:14px!important;letter-spacing:.3px}
+/* --- Ô chọn, ô nhập, thanh tiến độ --- */
+:is(#gameMenuWindow,#langWindow) :is(select,input[type=number],input[type=text]),#chatInput{border:2px solid var(--muc)!important;border-radius:0!important;background:#1c1312!important;box-shadow:0 0 0 2px #7a5b4e;color:var(--ngoc-nga)!important;font-weight:700;margin:2px}
+#gameMenuWindow select option{background:#1c1312}
+#gameMenuWindow input[type=checkbox]{accent-color:#e09335}#gameMenuWindow input[type=range]{accent-color:#e09335}
+.viecThanh{height:12px;border-radius:0;background:var(--muc);padding:2px}.viecThanh div{background:linear-gradient(#fad37e 0 50%,#bf712a 50%)}
+/* --- Thẻ nội dung --- */
+:is(.qCard,.langMoTa,.pbThe,.bagSection,.skDetail,.skCol,#monCh,.dhO,#autoFarmStats,.bmThe,.dhBao,#hacLongStatus,#factionSetStatus){border:2px solid transparent!important;border-radius:0!important;background:none!important;border-image:var(--tam_da) 16 fill/8px stretch!important;color:var(--chu)}
+:is(.qCard,.langMoTa,.pbThe,#autoFarmStats){padding:10px 13px!important}
+:is(.qCard.on,.bmThe.noi):not(#kho0){border-image-source:var(--tam_chon)!important}
+:is(.pbThe.khoa,.qCard.qGate,.dhO.trong,.dhNang.khoa,.skCol):not(#kho0){border-image-source:var(--tam_mo)!important}.pbThe.khoa{opacity:1}
+.pbThe>b,.pbKq>b,.qTitle>b,.qCard>b,.dhNang>b,.langMoTa>b{font-size:17px;line-height:1.25}:is(.qTitle>b,.qCard>b,.pbThe>b):not(.qOk){color:var(--vang)}
+.qTag{border-radius:0;padding:3px 8px;background:var(--lam);color:var(--ngoc-nga);font-size:10px;font-weight:700;box-shadow:0 0 0 2px var(--muc)}.qTag.main{background:var(--son);color:var(--vang)}
+.pbThe em{color:var(--chu-mo)}
+.dhNang>img,.hkBong{border-radius:0;background:#1c1312;box-shadow:0 0 0 2px var(--muc),0 0 0 4px #7a5b4e;margin:4px 14px 8px 4px}
+.dhBao{padding:8px 13px}.dhO{border-style:solid!important}.dhO.trong b{color:var(--chu-mo)}.dhO i{color:var(--chu-mo);font-family:var(--f-chu)}
+.dhThe{gap:4px}.dhThe button,#langBody .langNut button{font-size:13px!important}
+/* --- Ô đồ: giữ màu phẩm chất ở viền --- */
+.bagSlot,.equipSlot{border-width:2px!important;border-radius:0!important;box-shadow:inset 0 0 0 2px #170e0f,0 0 0 0 #0000}
+:is(.bagSlot,.equipSlot):not(.gold,[class*=phe_]){background:#2a1f1e}
+#bagGrid .bagSlot[tabindex="-1"]{border-color:#4b3c39!important;background:#1f1615}
+:is(.bagSlot,.equipSlot).selected{outline:2px solid #fff0d2!important;outline-offset:1px}
+.equipSlot{color:var(--chu)}.equipSlot em{color:var(--vang);font-family:var(--f-chu);font-weight:700}.equipSlot small{font-weight:500}
+#tuiChiSo b{color:var(--ngoc-nga);font-weight:700;font-variant-numeric:tabular-nums}
+#boNhan{color:var(--vang)!important}
+#langBody .langLuoi .bagSlot i{border-radius:0;background:var(--duoc);font-family:var(--f-chu);font-weight:700}
+/* --- Cây kỹ năng --- */
+.skNode{border:2px solid transparent!important;border-radius:0!important;background:none!important;border-image:var(--tam_mo) 16 fill/6px stretch!important;box-shadow:none!important;color:var(--chu)}
+.skNode.learned{border-image-source:var(--tam_da)!important}.skNode.ready{border-image-source:var(--tam_chon)!important}.skNode.selected{outline:2px solid #fff0d2;outline-offset:1px}
+.skNode:not(:last-child)::after{width:4px;margin-left:-1px;background:#5a4945}.skNode.learned::after{background:#bf712a!important}
+.skIcon{border-radius:0!important;border:2px solid var(--muc);box-shadow:none!important}.skNode.ult .skIcon{border-color:var(--vang-dam)}
+.skName{font-weight:700}.skSlotTag{border-radius:0;background:var(--vang);color:#3a160c;font:700 10px/16px var(--f-chu)}
+.skPips i{height:8px;border-radius:0;background:var(--muc)}.skPips i.on{background:linear-gradient(#fad37e 0 50%,#bf712a 50%)}
+.skDetail{padding:12px!important}.skDetailHead b{font-size:18px;color:var(--vang)}.skDetail p{color:var(--chu);font-size:12px}
+.knNho.knAnh,.knBuff{border-radius:0}.skColHead{color:var(--vang);font-size:16px!important}.skColHead small{font-family:var(--f-chu);color:var(--chu-mo)}
+.skLearn,.skRespec{min-height:42px!important}
+/* --- Auto Farm: khu vực, độ khó --- */
+#autoZones button{text-align:left;padding:9px 12px!important;font-size:12px}
+:is(#khoHang,.pbKho) button small{color:inherit;opacity:.85;font-weight:500}
+#autoFarmZoneStatus{color:var(--chu)!important}
+/* ===== CỬA SỔ PHỤ: tấm đá có dải ngói ở mép trên ===== */
+.tuiHop,#quickSellConfirm>div,#dialog,#errBox,.bmKhung{border:0!important;border-radius:0!important;background:var(--mai_nho) 0 0/24px 20px repeat-x,var(--van_da) 0 0/96px!important;image-rendering:pixelated;box-shadow:0 0 0 2px var(--muc),0 0 0 4px #7a5b4e,0 0 0 6px var(--muc),0 10px 0 6px #0006!important;color:var(--chu)!important;padding-top:32px!important}
+.tuiPop,#quickSellConfirm{background:#120a0be0}@media(pointer:fine){.tuiPop,#quickSellConfirm{inset:-28px 0 0!important}}
+#monTen,.tuiHopDau b,#quickSellTitle{font-size:19px!important;line-height:1.2}#quickSellTitle,.boCuon b{color:var(--vang)}
+#monAnh{border-radius:0!important}#itemDetail table th{color:var(--vang)}#itemDetail table td,#itemDetail table th{border-color:#5a4945!important}
+#quickSellSummary{font-size:13px}.monCanh{border-radius:0;background:#4c2f14}
+#hacLongStatus,#factionSetStatus{padding:11px 13px!important}
+/* --- Hội thoại --- */
+#dialog{padding:30px 16px 14px!important}
+#dialog #dialogTitle{color:var(--vang);font-size:19px!important;line-height:1.2}
+#dialog #dialogX{top:26px!important;right:8px!important}
+#dialogText{color:var(--chu);font-size:14px!important;line-height:1.55!important}#dialog #dialogOptions button{font-size:13px!important;margin-top:10px}#dialogOptions{gap:4px 8px}
+#dialogAction{font-size:13px!important}
+/* ===== CỬA SỔ LỚN: cùng khung với menu chính ===== */
+#langOverlay,#worldMapOverlay{background:#120a0be0}
+#langWindow,#worldMapWindow{position:relative;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--van_da) 0 0/96px!important;image-rendering:pixelated;color:var(--chu)!important;overflow:visible!important;width:min(820px,calc(100vw - 72px));transform:translateY(8px)}
+#langWindow{height:min(600px,calc(100dvh - 118px))}
+#worldMapWindow{display:flex;flex-direction:column;max-height:calc(100dvh - 118px)}
+#langWindow>.gameMenuHeader,.worldMapHeader{position:relative!important;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:58px;padding:8px 12px 0!important;border:0!important;border-bottom:4px solid var(--muc)!important;background:var(--daucung) 0 0/56px 18px repeat-x,var(--van_son) 0 0/96px!important;image-rendering:pixelated}
+#langTen,.worldMapHeader>div>b{color:var(--vang)!important;font-size:25px!important;line-height:1.1;letter-spacing:1px;text-shadow:0 2px 0 #2b1213;white-space:nowrap}
+#langTen,.worldMapHeader>div{position:absolute;left:50%;top:-26px;transform:translateX(-50%);z-index:3;padding:13px 30px 14px;border:0 solid transparent;border-image:var(--bien_do) 28 fill/14px stretch}
+.worldMapHeader small{display:none}
+#langVi{position:absolute;left:14px;bottom:10px;margin:0;font-size:12px;font-weight:700;text-shadow:0 1px 0 #2b1213;font-variant-numeric:tabular-nums}
+#langWindow>.gameMenuHeader button,#worldMapClose,#pbMo{min-height:36px!important;padding:0 14px!important;font-size:14px!important;font-family:var(--f-tieude)!important}
+#pbMo{margin:0 auto 0 0!important}
+#langThe{background:var(--van_son) 0 0/96px!important;image-rendering:pixelated;gap:2px!important;padding:6px 8px 0!important;border:0!important;border-bottom:4px solid var(--muc)!important}
+#langThe .gameMenuTab{flex:1;min-height:40px;border:0!important;border-radius:0!important;background:none!important;color:#e6c3a4!important;font:700 15px var(--f-tieude)!important;letter-spacing:.3px;text-shadow:0 1px 0 #2b1213}
+#langThe .gameMenuTab.active{color:var(--vang)!important;border-image:var(--nut_do) 16 fill/8px stretch!important}
+#langBao{background:#1c1312;font-weight:700}#langBao:empty{display:none}
+#langBody{padding:12px 16px 18px;scrollbar-color:#bf712a #2e2424;scrollbar-width:thin}
+.langGhim{background:var(--van_da) 0 0/96px;image-rendering:pixelated;top:-12px}
+.langGhi{line-height:1.5}
+/* --- Bản đồ thế giới --- */
+.worldMapCanvas{flex:1;min-height:0;overflow-y:auto!important;background:none!important;padding:16px!important;scrollbar-color:#bf712a #2e2424;scrollbar-width:thin}
+.worldLand,.worldRiver{display:none}
+.worldRegion{border:2px solid transparent!important;border-radius:0;background:none;border-image:var(--tam_da) 16 fill/8px stretch!important;box-shadow:none!important;opacity:1!important;padding:8px 8px 10px;color:var(--chu)}
+.worldRegion[style*="255, 224, 139"]{border-image-source:var(--tam_chon)!important}
+.worldRegion[style*="opacity: 0.48"]{border-image-source:var(--tam_mo)!important}.worldRegion[style*="opacity: 0.48"] .regionArt{filter:grayscale(.6) brightness(.75)}
+.regionArt{height:80px;border-radius:0!important;background:var(--canh,#2e2424) center/cover no-repeat!important;image-rendering:pixelated;box-shadow:inset 0 0 0 2px var(--muc)}
+.coCanh .regionArt{font-size:0!important;image-rendering:auto}
+.worldRegion b{color:var(--vang);font-size:17px;line-height:1.2;margin:0 4px}.worldRegion small{color:var(--chu);font-size:11px;margin:4px 4px 0}.worldRegion em{color:var(--duoc);font-size:11px;font-weight:700;margin:6px 4px 0}
+.worldRegion[style*="opacity: 0.48"] em{color:var(--nguy)}
+.worldMapFooter{background:#1c1312;color:var(--chu-mo);font-size:11px}
+/* ===== BÌNH MINH ===== */
+#bmBang{background:#120a0be0}.bmHinh{border:0;border-radius:0;box-shadow:0 0 0 2px var(--muc),0 0 0 4px #7a5b4e;margin:4px}
+.bmTrai b{color:var(--vang);font-size:20px;line-height:1.1}.bmTrai small{color:var(--chu-mo)}
+.bmCau{border:2px solid var(--muc);border-radius:0;background:#fff0d2;color:#3a160c;font-weight:700}
+.bmTat{width:44px;height:44px}.bmThe{padding:8px 11px}.bmThe b{color:var(--vang);font-size:16px;line-height:1.2}.bmThe span{color:var(--chu)}.bmThe u{color:var(--vang)}.bmThe i{font-family:var(--f-chu)!important}
+.bmNuts button{font-family:var(--f-chu)!important;font-size:12px}.bmDs{scrollbar-color:#bf712a #2e2424;scrollbar-width:thin}
+#bmThanh{border:2px solid transparent;border-radius:0;background:none;border-image:var(--tam_da) 16 fill/8px stretch;color:var(--ngoc-nga);padding:5px 7px 5px 14px}
+#bmThanh .bmMau{height:14px;border-radius:0;background:var(--muc);padding:2px;box-shadow:0 0 0 2px #7a5b4e}#bmThanh i{background:linear-gradient(#a9d6a0 0 35%,#4f8a4a 35%)}#bmThanh button{font-family:var(--f-chu)!important}
+/* ===== CHAT, LỆNH TEST, DANH HIỆU, TRẠNG THÁI, BÁO LỖI ===== */
+#chatInput{margin:0;height:44px}#chatBar{gap:10px}
+#chatLog,#lenhDo{border-radius:0;background:#170e0fd9;box-shadow:0 0 0 2px #7a5b4e;color:var(--chu)}#chatLog b{color:var(--vang)}#chatLog .he{color:var(--duoc)}#chatLog .loi{color:var(--nguy)}
+#lenhTag{color:var(--vang);font-weight:700}
+#dhMung{border:0 solid transparent;border-radius:0;background:none;border-image:var(--bien_do) 28 fill/14px stretch;padding:14px 32px 16px 24px;color:var(--ngoc-nga)}#dhMung small{color:var(--vang);letter-spacing:0;font-size:12px}#dhMung b{font-size:26px;line-height:1.1;color:var(--vang);text-shadow:0 2px 0 #2b1213}
+@keyframes dhVao{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+#dhMung.hien{animation-timing-function:steps(5)}
+#status,#rotateHint{border:2px solid transparent;border-radius:0;background:none;box-shadow:none;border-image:var(--tam_da) 16 fill/8px stretch;color:var(--ngoc-nga);font-weight:700}
+#errWrap{background:#120a0bf0}#errBox{padding:34px 18px 18px!important}#errBox h2{color:var(--nguy);font-size:22px}#errMsg{border-radius:0;background:#1c1312;color:var(--chu)}#errBox button{min-height:42px;padding:0 16px}
+/* --- Chuyển động mở --- */
+:is(#langWindow,#worldMapWindow).vao{animation:tMo .2s steps(5) both}
+@media (prefers-reduced-motion:reduce){:is(#langWindow,#worldMapWindow).vao{animation:none}}
+/* ===== Cảm ứng: phủ kín màn hình, chỉ giữ hàng ngói ===== */
+@media (pointer:coarse){
+ #langOverlay,#worldMapOverlay{background:#231312;padding:var(--sat) var(--sar) var(--sab) var(--sal)!important}
+ #langWindow,#worldMapWindow{width:100%;height:100%!important;max-height:none;transform:none;padding-top:18px}
+ #langWindow>.gameMenuHeader,.worldMapHeader{min-height:0;padding:5px 10px!important;background:var(--van_son) 0 0/96px!important}
+ #langTen,.worldMapHeader>div{position:static;transform:none;border-image:none;padding:0;margin-right:auto}#langTen,.worldMapHeader>div>b{font-size:19px!important;letter-spacing:.3px}
+ #langVi{position:static}#pbMo{margin:0!important}
+ #langWindow>.gameMenuHeader button,#worldMapClose{min-height:38px!important;min-width:44px}
+ #langBody{padding:10px 12px 14px}.langGhim{top:-10px}
+ .tuiHop,#quickSellConfirm>div,.bmKhung{padding-top:28px!important}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ .worldMapCards{grid-template-columns:repeat(3,minmax(0,1fr))}.regionArt{height:64px}.worldRegion small{min-height:0}
+ #monPop .tuiHop{padding-top:26px!important}#dialog{padding:26px 14px 10px!important}#dialog #dialogX{top:23px!important}
+}
+@media (orientation:portrait) and (max-width:900px){
+ #langTen,.worldMapHeader>div>b{font-size:16px!important}#langVi{font-size:11px;text-align:right}
+ .regionArt{height:64px}.worldRegion b{font-size:15px}
+ #langThe .gameMenuTab{font-size:13px!important;padding:0 2px}
+}
+#menuPaneBag .bagLabel{font-family:var(--f-tieude)}
+#tuiCo{font:500 12px var(--f-chu);letter-spacing:0}#bagCount{font:700 14px var(--f-chu);color:var(--chu)}
+/* Đoạn chữ viết sẵn màu trong mã: nền so sánh, chữ xám xanh cũ quá tối trên đá */
+#itemDetail div[style*="#101923"],#itemDetail div[style*="16, 25, 35"]{background:#1c1312!important;border-radius:0!important}
+.boCuon :is([style*="#77818c"],[style*="#9eacbc"],[style*="#aebdce"],[style*="#aeb9c8"],[style*="#b9c8d8"],[style*="119, 129, 140"]){color:var(--chu-mo)!important}
+.boCuon hr{border-top:2px solid #5a4945!important}
+.skIcon{width:32px}
+#dhMung{width:max-content}
+#langVi,#langWindow>.gameMenuHeader button,#worldMapClose,#pbMo{white-space:nowrap}
+@media (pointer:coarse) and (orientation:portrait){
+ #langWindow>.gameMenuHeader button,#worldMapClose{font-size:0!important;padding:0 11px!important}
+ :is(#langWindow>.gameMenuHeader button,#worldMapClose)::before{content:"";display:block;width:20px;height:20px;background:var(--ic_dong) center/100% 100% no-repeat;image-rendering:pixelated}
+ #langThe .gameMenuTab{white-space:normal;font-size:12px!important;line-height:1.1!important;min-height:44px}
+}
+#boNhan{min-height:36px}
+@media (orientation:portrait) and (max-width:900px){#menuPaneBag #equipmentGrid small{letter-spacing:-.75px}#menuPaneBag #equipmentGrid>.equipSlot{padding:4px 0!important}}
+@media (orientation:portrait) and (max-width:900px){#menuPaneBag #equipmentGrid>.equipSlot small{font-size:7.5px}}@media (orientation:portrait) and (max-width:385px){#tuiChiSo{font-size:10px;gap:1px 12px}}
+@media(pointer:fine){#monPop{inset:-36px 0 -20px!important;padding:2px 12px!important}#monPop .tuiHop{max-height:100%!important;padding-top:28px!important}}
+@media (max-width:520px){#langBody .manhLuoi{display:grid;grid-template-columns:1fr 1fr;gap:8px}#langBody .manhLuoi button{width:100%;margin:0;padding-left:4px;padding-right:4px;font-size:12px;line-height:1.25}}

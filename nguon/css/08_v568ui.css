@@ -1,0 +1,43 @@
+/* v5.68: nhiệm vụ, Biến Về, Auto Farm */
+#dialogText{white-space:pre-line}
+#topLeft>#quest{pointer-events:auto;display:flex;align-items:flex-start;gap:6px}
+#questBody{flex:1;min-width:0;cursor:pointer}#questBody>b{color:#ffe3a4}
+#questBookBtn{flex:none;min-height:32px;padding:0 9px;border:1px solid #d8bb7d;border-radius:7px;background:#2c4257;color:#ffe8b4;font-weight:900;font-size:10px;touch-action:manipulation}
+.qDim{color:#aebdca;font-size:.92em}.qAuto{color:#8df0b2;font-weight:800}
+#recallBtn.cooling,#recallBtn2.cooling{opacity:.6}
+#dialog #dialogOptions button.qOpt{background:#6a4a1d;border-color:#ffd766;color:#fff3c8;font-weight:900}
+.qHead{margin:12px 0 6px;color:#f4cf7c;font-weight:900;font-size:12px;letter-spacing:.4px}
+.qCard{margin-bottom:8px;padding:9px 11px;border:1px solid #9b825d66;border-radius:9px;background:#1a2634;color:#e8e2d2;font-size:12px;line-height:1.5}
+.qCard.on{border-color:#ffd766}.qCard.qGate{border-color:#8fa3c4;background:#17202e}
+.qCard button{margin-top:7px;min-height:42px;padding:0 14px;border:1px solid #d8bb7d;border-radius:8px;background:#2c4257;color:#ffe8b4;font-weight:900;font-size:12px}.qCard button.active{background:#5b4322;border-color:#ffd766}
+.qTitle{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}.qTag{padding:1px 7px;border-radius:9px;background:#3b4d60;font-size:9px;font-weight:900}.qTag.main{background:#8a5a1c;color:#fff0c4}
+.qOk{color:#8fe0a8}.qNo{color:#ffb3a0}.qReward{color:#ffe08b}
+#autoFarmStats{margin:8px 0;padding:9px;border-radius:8px;background:#101923;color:#dce4e8;line-height:1.55;font-size:12px}
+#autoFarmPanel select{min-height:42px;max-width:180px;padding:0 6px}#autoFarmPanel .settingsRow button{min-width:64px;min-height:44px}
+#bagAuto{color:#b8c4ce;padding-top:8px}
+@media (pointer:coarse){#questBookBtn{min-height:36px}.qCard{font-size:13px}}
+#recallBtn{padding:0 11px;border:1px solid #d8bb7d;border-radius:9px;background:linear-gradient(#2c4a5c,#1b2f40);color:#ffe8b4;font-weight:900;font-size:10px;touch-action:manipulation}
+#recallBtn2{white-space:nowrap}
+#navRow{align-items:flex-start}#navRow #recallBtn{height:36px;min-height:36px!important}
+@media (pointer:coarse) and (orientation:landscape) and (max-width:700px){#navRow{flex-wrap:wrap;max-width:calc(178px/var(--hs))}}
+@media (pointer:coarse) and (orientation:landscape) and (max-width:600px){#bossHud{top:calc(max(8px,var(--sat)) + 94px)!important}}
+#khoHang{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+#khoHang button{min-height:52px;padding:6px 4px;border:1px solid #9b825d;border-radius:8px;background:linear-gradient(#3a4653,#202b38);color:#fff0ce;font-weight:900;font-size:12px;line-height:1.3}
+#khoHang button small{display:block;font-weight:600;font-size:10px;color:#c8d2da}
+#khoHang button.on{border-color:#ffe08b;background:linear-gradient(#8a3b30,#4d2226)}#khoHang button.khoa{opacity:.6}
+#khoTag{display:none;color:#ff9a8a;font-weight:900}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){#khoTag:not(:empty){display:inline}}
+/* v6.26: tuyến chính */
+#truyenBong{position:fixed;z-index:9;left:50%;top:31%;transform:translate(-50%,-8px);display:flex;gap:10px;align-items:center;width:max-content;max-width:min(520px,62vw);padding:9px 14px;border:1px solid #c9a55c;border-radius:4px;background:#171310e8;color:#f3e6cb;font-size:14px;line-height:1.4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+#truyenBong.hien{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#truyenBong canvas{flex:none;width:46px;height:46px;border-radius:50%;background:#4b3a26;border:1px solid #c9a55c}
+#truyenBong b{display:block;color:#ffd98a;font-size:13px}#truyenBong.ke span{font-style:italic;color:#dcd3c0}
+#truyenBong.hoi{flex-direction:column;gap:0;padding:12px 44px;text-align:center;border-width:1px 0;border-radius:0;background:linear-gradient(90deg,#17131000,#171310ee 22%,#171310ee 78%,#17131000)}
+#truyenBong.hoi small{color:#d9c39a;letter-spacing:3px;font-size:12px}#truyenBong.hoi b{font:700 28px/1.25 var(--f-tieude,serif)}
+@media (max-height:480px){#truyenBong{top:50px;left:54%;font-size:12.5px;max-width:48vw;padding:7px 11px}#truyenBong canvas{width:38px;height:38px}#truyenBong.hoi b{font-size:22px}}
+@media (max-height:480px){body:has(#bossHud[style*="block"]) #truyenBong{top:112px}body:has(#truyenBong.hien) #toast{top:150px!important}}
+@media (orientation:portrait) and (max-width:600px){#truyenBong{top:46%;max-width:90vw}}
+.qCard.chinh{box-shadow:inset 4px 0 0 #ffd766}.qCard.phu{box-shadow:inset 4px 0 0 #6fa8dc}.qTag.side{background:#2f5f8f!important}
+.qCard .qThanh{height:7px;margin:4px 0;background:#0009;border:1px solid #8a6a3c}.qCard .qThanh i{display:block;height:100%;background:#e0b04a}
+.qCard button+button{margin-left:7px}
+.qTruyen summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700;color:#ffe3a4}.qTruyen h4{margin:14px 0 4px;color:#f4cf7c;font-size:15px}.qTruyen>b{display:block;margin-top:9px;font-size:14px!important}.qTruyen p{margin:3px 0}.qTruyen i{color:#cdb98d;font-style:normal;font-weight:700}

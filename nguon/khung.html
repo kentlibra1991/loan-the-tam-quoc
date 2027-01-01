@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#172536">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Tam Quốc: Loạn Thế — v6.56</title>
+<style>
+@@css/01_nen_tang.css@@
+</style>
+<style id="mdCss">
+@@css/02_mdCss.css@@
+</style>
+</head>
+<body>
+<div id="mdTai" role="status"><img alt="Tam Quốc: Loạn Thế" src="@@anh/chung/logo.webp@@"><div id="mdThanh"><i></i></div><p id="mdMeo"></p></div>
+<script>window.mdPT=function(p){var i=document.querySelector("#mdThanh i");if(i)i.style.width=Math.max(6,Math.min(100,p))+"%"};
+(function(){var m=["Giơ ĐỠ đúng lúc đòn đánh tới là Đỡ Hoàn Hảo: không mất máu và làm địch choáng.","Thấy vệt đỏ dưới chân địch thì bấm NÉ để lướt ra ngoài.","Đánh thường đủ ba chiêu liên tiếp, chiêu thứ ba mạnh nhất.","Lạc đường? Bấm BIẾN VỀ và đứng yên ba giây để về Bình An Thôn.","Nhớ xem Bảng cáo thị ở Bình An Thôn, ở đó có việc hằng ngày."];document.getElementById("mdMeo").textContent="Mẹo: "+m[Math.floor(Math.random()*m.length)]})();</script>
+<canvas id="game"></canvas>
+<div id="topLeft"><div id="hud"><b>TAM QUỐC: LOẠN THẾ</b><br><span id="mapName">ĐÀO NGUYÊN</span><br><span id="level">Lv. 1 Võ Tướng</span> · <span id="gold">0 vàng</span> <span id="khoTag"></span><br>
+<div id="hpTrack" class="hudBar"><div id="hpFill"></div><span id="hp"></span></div><div id="mpTrack" class="hudBar"><div id="mpFill"></div><span id="mpText"></span></div>
+<div id="xpTrack"><div id="xpFill"></div></div><span id="xpText">EXP 0 / 100</span></div>
+<div id="navRow"><button id="worldMapToggle" type="button"><i class="ic ic-thegioi"></i>THẾ GIỚI</button><button id="miniMapToggle" type="button"><i class="ic ic-bando"></i>BẢN ĐỒ</button><button id="recallBtn" type="button">BIẾN VỀ</button></div>
+<div id="quest"></div>
+<div id="miniMapPanel">
+ <div class="miniMapHead"><b id="miniMapTitle">ĐÀO NGUYÊN</b><span>VỊ TRÍ</span></div>
+ <canvas id="miniMapCanvas" width="240" height="112"></canvas>
+ <div class="miniMapLegend"><span>● Bạn</span><span>◆ Quái</span><span>★ Boss</span><span>◎ Cổng</span></div>
+</div>
+</div>
+<button id="charToggle">NHÂN VẬT</button>
+<button id="bagToggle">TÚI ĐỒ</button>
+<button id="skillToggle">KỸ NĂNG</button>
+<button id="dungeonToggle">PHỤ BẢN</button>
+<div id="charPanel">
+ <div class="charHead"><b>THUỘC TÍNH NHÂN VẬT</b><button id="charClose">×</button></div>
+ <div id="charSummary">Cấp 1 · Điểm cộng: 0</div>
+ <div class="statRow"><span>SỨC MẠNH (STR)</span><b id="strVal">5</b><button data-stat="str">+</button></div>
+ <div class="statRow"><span>NHANH NHẸN (DEX)</span><b id="dexVal">5</b><button data-stat="dex">+</button></div>
+ <div class="statRow"><span>TRÍ TUỆ (INT)</span><b id="intVal">5</b><button data-stat="int">+</button></div>
+ <div class="statRow"><span>THỂ CHẤT (VIT)</span><b id="vitVal">5</b><button data-stat="vit">+</button></div>
+ <div id="tuCongHang"></div>
+ <div id="dhPane"></div>
+ <div class="statFoot">STR: tăng sát thương · DEX: tăng tốc chạy<br>INT: tăng sát thương kỹ năng, nội lực · VIT: tăng HP tối đa</div>
+  <div id="csChinhDong" class="statFoot"></div>
+ </div>
+ <div id="inventory">
+ <div id="bagWindow">
+  <div class="bagLayout">
+   <div class="bagSection"><div class="bagLabel tuiDau"><span>ĐANG MẶC</span><button id="boNhan" type="button"></button></div><div id="equipmentGrid"></div></div>
+   <div class="bagSection"><div class="bagLabel tuiDau"><span>CHỈ SỐ NHÂN VẬT</span><span id="tuiCo"></span></div><div id="tuiChiSo"></div></div>
+   <div class="bagSection"><div class="bagLabel">🎒 TÚI ĐỒ <span id="bagCount">0 / 50</span></div>
+   <div id="bagQuickTools"><button id="bagBestBtn" type="button">▲ MẶC TỐT NHẤT</button><button id="bagSortBtn" type="button">⇅ SẮP XẾP</button><button id="bagUnlockAllBtn" type="button">🔓 MỞ KHÓA (0)</button><button id="bagSellAllBtn" type="button">💰 BÁN TẤT CẢ</button></div>
+   <div id="bagFilterRow"><button type="button" data-loc="all">Tất cả</button><button type="button" data-loc="up">▲ Mạnh hơn</button><button type="button" data-loc="unlocked">Chưa khóa</button><select id="bagFilter" aria-label="Lọc túi đồ"><option value="all">Tất cả</option><option value="up">Mạnh hơn đồ đang mặc</option><option value="unlocked">Chưa khóa</option><option value="set">Đồ bộ Hoàng Kim</option><option value="r5">Hoàng Kim</option><option value="r3">Sử Thi trở lên</option><option value="locked">Đã khóa</option><option value="fav">Yêu thích</option><option value="weapon">Vũ khí</option><option value="armor">Giáp</option><option value="helmet">Mũ</option><option value="boots">Giày</option><option value="ring">Nhẫn / Hộ thủ</option><option value="amulet">Dây chuyền</option></select></div>
+   <div id="bagGrid"></div><div id="bagAuto"></div></div>
+  </div>
+ </div>
+</div>
+<div id="monPop" class="tuiPop"><div class="tuiHop" role="dialog" aria-modal="true" aria-labelledby="monTen">
+ <div class="tuiHopDau"><span id="monAnh"></span><div><b id="monTen"></b><div id="monLoai"></div></div><button type="button" data-dong aria-label="Đóng">✕</button></div>
+ <div id="itemDetail"></div>
+ <div id="monNut"><div id="monCh"></div><div id="itemActions"></div></div>
+</div></div>
+<div id="boPop" class="tuiPop"><div class="tuiHop" role="dialog" aria-modal="true" aria-label="Bộ trang bị">
+ <div class="tuiHopDau"><div><b>BỘ TRANG BỊ</b></div><button type="button" data-dong aria-label="Đóng">✕</button></div>
+ <div class="boCuon"><div id="hacLongStatus" class="bagNote" style="display:none;padding:8px;border:1px solid #ffcf4a;border-radius:8px;background:#120d14"></div><div id="factionSetStatus" class="bagNote" style="padding:8px;border:1px solid #59677a;border-radius:8px"></div></div>
+</div></div>
+<div id="quickSellConfirm">
+ <div style="width:min(460px,100%);padding:14px 18px;border:2px solid #d6ad62;border-radius:14px;background:linear-gradient(145deg,#493421,#171c2b);color:#fff0ce;box-shadow:0 12px 40px #000b">
+  <div id="quickSellTitle" style="font-weight:1000;font-size:18px;margin-bottom:10px"></div>
+  <div id="quickSellSummary" style="white-space:pre-line;line-height:1.5;margin-bottom:16px"></div>
+  <div style="display:flex;gap:9px"><button id="quickSellCancel" type="button" style="flex:1;padding:11px;border-radius:9px;background:#394454;color:#fff">HỦY</button><button id="quickSellConfirmBtn" type="button" style="flex:1;padding:11px;border-radius:9px;background:linear-gradient(#e9bd68,#a86c2e);color:#24170d;font-weight:900">XÁC NHẬN BÁN</button></div>
+ </div>
+</div>
+<div id="hitFlash"></div><div id="combatToast"></div>
+<div id="bossHud"><div id="bossName">HẮC GIÁP TƯỚNG QUÂN</div><div id="bossTrack"><div id="bossFill"></div></div><div id="bossSub">1200 / 1200 HP</div></div>
+<div id="bossNotice"></div>
+<div id="skillFlash"></div>
+<div id="skillPanel">
+ <div class="skillHead"><span>✦ CÂY KỸ NĂNG VÕ TƯỚNG</span><button id="skillClose">ĐÓNG ✕</button></div>
+ <div id="skillPoints"></div>
+ <div id="skillList"></div>
+ <div class="bagNote">Mỗi lần lên cấp nhận 1 điểm kỹ năng. Gắn kỹ năng chủ động vào 12 ô chia 3 trang, dùng phím 1–4 hoặc chạm nút, đổi trang bằng nút ⇄ hoặc phím Q. Đánh thường trúng đích hồi 2 nội lực. Kỹ năng bị động tự áp dụng sau khi học.</div>
+</div>
+<div id="interactHint"></div>
+<div id="help">A / D hoặc ← / →: Di chuyển<br>Space: Nhảy · J: Đánh · K: Né<br>E: Tương tác · R: Hồi sinh · H: Biến Về<br>F3: Debug · 1–4: Kỹ năng · Q: Đổi trang · 5–6: Thuốc · Phụ bản: Trác Quận</div>
+<div id="rotateHint">Xoay ngang iPhone để có góc nhìn rộng và điều khiển thoải mái hơn</div>
+<div id="debug">Đang khởi tạo…</div><div id="toast"></div><div id="status">Đang khởi tạo game…</div>
+<div id="dialog"><strong id="dialogTitle">NPC</strong><div id="dialogText"></div><div id="dialogOptions"></div><button id="dialogAction">Đóng</button></div>
+<div id="mobile"><div id="leftDock"><div id="pad"><div id="knob"></div></div></div><div id="rightDock"><div id="skillBar">
+ <div id="buffRow"></div>
+ <button class="skillBtn" id="skill1" type="button"><span class="ico">+</span><small>1</small><span class="cdMask"></span></button>
+ <button class="skillBtn" id="skill2" type="button"><span class="ico">+</span><small>2</small><span class="cdMask"></span></button>
+ <button class="skillBtn" id="skill3" type="button"><span class="ico">+</span><small>3</small><span class="cdMask"></span></button>
+ <button class="skillBtn" id="skill4" type="button"><span class="ico">+</span><small>4</small><span class="cdMask"></span></button>
+ <button class="skillBtn" id="skillTrang" type="button" aria-label="Đổi trang kỹ năng"><span class="ico">⇄</span><small>1/3</small></button>
+</div>
+<div class="actions"><button class="act alt" id="interact">NÓI</button><button class="act alt" id="jump">NHẢY</button><button class="act alt" id="guard">ĐỠ</button><button class="act alt" id="dodge">NÉ</button><button class="act" id="attack">ĐÁNH</button></div></div></div>
+
+<button id="phuBtn" type="button" aria-label="Mở menu phụ" aria-expanded="false">☰</button>
+<button id="gameMenuToggle" type="button"><i class="ic ic-hethong"></i><span>THIẾT LẬP</span></button>
+<div id="truyenBong" role="status" aria-live="polite"></div>
+<div id="gameMenuOverlay">
+ <div id="gameMenuWindow">
+  <span class="maiNha"></span><span class="lanCan"></span>
+  <div class="gameMenuHeader"><b>THIẾT LẬP</b><button id="gameMenuClose" type="button"><span>ĐÓNG </span>✕</button></div>
+  <div class="gameMenuTabs">
+   <button class="gameMenuTab active" data-menu-tab="character"><i>♙</i><span>NHÂN VẬT</span></button>
+   <button class="gameMenuTab" data-menu-tab="quest"><i>📜</i><span>NHIỆM VỤ</span></button>
+   <button class="gameMenuTab" data-menu-tab="skills"><i>✦</i><span>KỸ NĂNG</span></button>
+   <button class="gameMenuTab" data-menu-tab="companion"><i>🌸</i><span>ĐỒNG HÀNH</span></button>
+   <button class="gameMenuTab" data-menu-tab="farm"><i>⟳</i><span>AUTO FARM</span></button>
+   <button class="gameMenuTab" data-menu-tab="bag"><i>🎒</i><span>TÚI ĐỒ</span></button>
+   <button class="gameMenuTab" data-menu-tab="ui"><i>◫</i><span>GIAO DIỆN</span></button>
+   <button class="gameMenuTab" data-menu-tab="system"><i>⛭</i><span>HỆ THỐNG</span></button>
+  </div>
+  <div class="gameMenuBody">
+   <div class="gameMenuPane active" id="menuPaneCharacter"></div>
+   <div class="gameMenuPane" id="menuPaneSkills"></div>
+   <div class="gameMenuPane" id="menuPaneQuest"></div>
+   <div class="gameMenuPane" id="menuPaneCompanion"></div>
+  <div class="gameMenuPane" id="menuPaneFarm"></div>
+   <div class="gameMenuPane" id="menuPaneBag"></div>
+   <div class="gameMenuPane" id="menuPaneUi"></div>
+   <div class="gameMenuPane" id="menuPaneSystem">
+    <div class="settingsRow"><div><b>Biến Về Bình An Thôn</b><small>Đứng yên 3 giây, bị đánh sẽ hủy. Hồi chiêu 30 giây. Phím H.</small></div><button id="recallBtn2" type="button">🏠 BIẾN VỀ</button></div>
+    <div class="settingsRow"><div><b>Âm thanh</b><small>Trên iPhone, nếu không nghe thấy gì hãy kiểm tra nút gạt im lặng.</small></div><button id="soundToggle" class="active" type="button">ÂM THANH: BẬT</button></div>
+    <div id="amBang"></div>
+    <div class="settingsRow"><div><b>Lưu nhân vật</b><small>Game vẫn tự lưu khi lên cấp, nhặt đồ và đổi trang bị.</small></div><button id="saveChar">LƯU NHÂN VẬT</button></div>
+    <div class="settingsRow"><div><b>Xuất save</b><small>Tải nhân vật về máy thành tệp .json để cất giữ hoặc chuyển sang máy khác.</small></div><button id="exportSave" type="button">XUẤT SAVE</button></div>
+    <div class="settingsRow"><div><b>Nhập save</b><small>Chọn tệp .json đã xuất. Nhân vật hiện tại sẽ bị thay thế, có hỏi lại trước khi ghi.</small></div><button id="importSave" type="button">NHẬP SAVE</button><input id="importSaveFile" type="file" accept=".json,application/json" style="display:none"></div>
+    <div class="settingsRow gmRow"><div><b>GM – BẤT TỬ</b><small>Không mất HP khi bị quái hoặc Boss tấn công.</small></div><button id="gmToggle" type="button">ĐANG TẮT</button></div>
+    <div class="settingsRow gmRow"><div><b>GM – TĂNG CẤP TỐI ĐA</b><small>Đưa nhân vật lên Lv.70, cộng đủ điểm thuộc tính và điểm kỹ năng còn thiếu.</small></div><button id="gmLevel70" type="button">LÊN LV.70</button></div>
+    <div class="settingsRow"><div><b>Xem lại phần mở đầu</b><small>Xem lại trailer và trận Lạc Dương. Nhân vật giữ nguyên, xong thì game tải lại.</small></div><button id="mdXemLai" type="button">XEM</button></div>
+    <div class="settingsRow resetRow"><div><b>Reset game</b><small>Xóa cấp độ, vàng, trang bị, kỹ năng và tiến trình đã lưu.</small></div><button id="resetGame" type="button">RESET</button></div>
+    <button id="gameVersion" type="button">Tam Quốc: Loạn Thế · v6.56</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+
+
+
+<div id="worldMapOverlay">
+ <div id="worldMapWindow">
+  <div class="worldMapHeader">
+   <div><b>BẢN ĐỒ THẾ GIỚI</b><small>Chọn khu vực đã khám phá để di chuyển nhanh.</small></div>
+   <button id="pbMo" type="button">⚔ PHÓ BẢN</button>
+   <button id="worldMapClose" type="button">ĐÓNG ✕</button>
+  </div>
+  <div class="worldMapCanvas">
+   <div class="worldLand landNorth"></div><div class="worldLand landSouth"></div>
+   <div class="worldRiver"></div>
+   <div class="worldMapCards">
+    <button class="worldRegion" data-world-map="15">
+     <span class="regionArt peach">🏡</span><b id="villageCardName">BÌNH AN THÔN</b><small>Làng tân thủ · An toàn</small><em>ĐÃ KHÁM PHÁ</em>
+    </button>
+    <button class="worldRegion" data-world-map="0">
+     <span class="regionArt peach">🌸</span><b>ĐÀO NGUYÊN</b><small>Lv.1 · Bãi chiến đấu đầu tiên</small><em>ĐÃ KHÁM PHÁ</em>
+    </button>
+    <button class="worldRegion" data-world-map="1">
+     <span class="regionArt zhuo">🏯</span><b>TRÁC QUẬN</b><small>Vùng chiến sự · Sơn tặc</small><em>ĐÃ KHÁM PHÁ</em>
+    </button>
+    <button class="worldRegion dungeonRegion" data-world-map="2">
+     <span class="regionArt dungeon">☠</span><b>HẮC PHONG ĐỘNG</b><small>Phụ bản · Hắc Giáp Tướng Quân</small><em>ĐÃ KHÁM PHÁ</em>
+    </button>
+    <button class="worldRegion" data-world-map="3">
+     <span class="regionArt zhuo">⚔</span><b>QUAN ĐỘ CHIẾN TRƯỜNG</b><small>Lv.35–70 · Doanh trại Viên Quân · Nộ Diệm Chiến Tướng</small><em>YÊU CẦU CẤP 35</em>
+    </button>
+    <button class="worldRegion" data-world-map="4">
+     <span class="regionArt locked">🏯</span><b>HỨA XƯƠNG CỔ THÀNH</b><small>Lv.13–28 · Cổ thành · cung điện và phố đèn lồng</small><em>YÊU CẦU CẤP 13</em>
+    </button>
+    <button class="worldRegion" data-world-map="5">
+     <span class="regionArt locked">🛡</span><b>HỔ LAO QUAN</b><small>Lv.16–32 · Ải quan · vách núi và cầu treo</small><em>YÊU CẦU CẤP 16</em>
+    </button>
+    <button class="worldRegion" data-world-map="6">
+     <span class="regionArt locked">🎋</span><b>U MINH TRÚC LÂM</b><small>Lv.25–40 · Rừng trúc ma · miếu cổ và sương tím</small><em>YÊU CẦU CẤP 25</em>
+    </button>
+    <button class="worldRegion" data-world-map="7">
+     <span class="regionArt locked">🏺</span><b>TẦN LĂNG CẤM ĐỊA</b><small>Lv.28–43 · Lăng mộ · tượng binh mã và quan tài ngọc</small><em>YÊU CẦU CẤP 28</em>
+    </button>
+    <button class="worldRegion" data-world-map="8">
+     <span class="regionArt locked">🔥</span><b>XÍCH VIÊM SƠN</b><small>Lv.32–47 · Núi lửa · dung nham và điện thờ cổ</small><em>YÊU CẦU CẤP 32</em>
+    </button>
+    <button class="worldRegion" data-world-map="9">
+     <span class="regionArt locked">🌊</span><b>GIANG LĂNG THỦY THÀNH</b><small>Lv.40–55 · Thủy thành · cầu đá và bến thuyền</small><em>YÊU CẦU CẤP 40</em>
+    </button>
+    <button class="worldRegion" data-world-map="10">
+     <span class="regionArt locked">🚢</span><b>XÍCH BÍCH HỎA HẢI</b><small>Lv.50–70 · Thủy trận Tào Tháo · Xích Bích Hỏa Hầu</small><em>YÊU CẦU CẤP 50</em>
+    </button>
+    <button class="worldRegion" data-world-map="16">
+     <span class="regionArt locked">🌲</span><b>HOANG CỔ LÂM</b><small>Lv.66–72 · Rừng cổ dưới Tần Lăng · mở sau Hồi 7</small><em>ĐANG KHÓA</em>
+    </button>
+    <button class="worldRegion" data-world-map="13">
+     <span class="regionArt locked">☠</span><b>VẠN QUỶ UYÊN</b><small>Lv.66–72 · Đáy vực dưới rừng cổ · mở sau Hồi 8</small><em>ĐANG KHÓA</em>
+    </button>
+    <button class="worldRegion" data-world-map="14">
+     <span class="regionArt locked">🐉</span><b>THIÊN MÔN CẤM VỰC</b><small>Lv.66–72 · Cổng trời phía sau gương · mở sau Hồi 9</small><em>ĐANG KHÓA</em>
+    </button>
+    <button class="worldRegion" data-world-map="11">
+     <span class="regionArt locked">🏔</span><b>LƯ SƠN TIÊN CẢNH</b><small>Lv.46–60 · Núi tiên · thác nước và cầu mây</small><em>YÊU CẦU CẤP 46</em>
+    </button>
+    <button class="worldRegion" data-world-map="12">
+     <span class="regionArt locked">🏯</span><b>LẠC DƯƠNG PHẾ ĐÔ</b><small>Lv.55–65 · Kinh đô đổ nát · cung điện cháy</small><em>YÊU CẦU CẤP 55</em>
+    </button>
+   </div>
+  </div>
+  <div class="worldMapFooter"><span>● Khu vực đã khám phá</span><span>🔒 Khu vực chưa mở</span><span id="worldCurrentLabel">Hiện tại: ĐÀO NGUYÊN</span></div>
+ </div>
+</div>
+
+<div id="mdMan"><canvas id="mdCanh" aria-hidden="true"></canvas>
+ <div id="mdDe" class="mdLop"><img alt="Tam Quốc: Loạn Thế" src="@@anh/chung/logo.webp@@"><div class="duoi"><button id="mdVao" class="chinh" type="button"></button><div class="phu3"><button id="mdXem" type="button">TRAILER</button><button id="mdCaiNut" type="button">CÀI ĐẶT</button><button id="mdTGNut" type="button">TÁC GIẢ</button></div></div><button id="mdTacGia" type="button" aria-label="Mở quân thư của tác giả"><i aria-hidden="true">Đô<br>Úy</i><span><b id="mdTGTen"></b><span id="mdTGCau"></span></span></button><span id="mdBan"></span></div>
+ <div id="mdTranh" class="mdLop"><button id="mdBoQua" class="boQua" type="button">BỎ QUA</button><img id="mdLogo" alt=""><div id="mdBang"><p id="mdCau" role="text"></p><div><span id="mdCham"></span><span class="nhac">Chạm để tiếp tục ▶</span></div></div></div>
+ <div id="mdCai" class="mdLop mdPhu" role="dialog" aria-modal="true" aria-label="Cài đặt"><div class="hop"><div class="dau"><h2>Cài đặt</h2><button class="dong" type="button">ĐÓNG ✕</button></div><div id="mdCaiRuot"></div></div></div>
+ <div id="mdThu" class="mdLop mdPhu" role="dialog" aria-modal="true" aria-label="Quân thư của tác giả"><div class="giay"><div class="ruot"><h2>Quân thư từ biên ải</h2><p id="mdThuGui"></p><p>Ta là Nguyễn Tùng Linh, giữ chức Đô Úy, trấn ải biên cương đã lâu. Ban ngày dẹp giặc Khăn Vàng, ban đêm thắp đèn dựng nên Loạn Thế này cho bạn.</p><p>Vàng ở đây khó kiếm, đồ tốt lại càng hiếm. Thiếu tiền thì tìm Bình Minh, nhưng nhớ đọc kỹ tờ nợ trước khi điểm chỉ.</p><p>Trong ải có gì chưa ổn, cứ gửi thư cho ta. Mèo Mun sẽ mang tới, nếu nó chưa ngủ.</p><p>Hẹn gặp bạn nơi sa trường.</p><div class="ky"><span>Đô Úy<br><b>Nguyễn Tùng Linh</b></span><i aria-hidden="true">Tùng<br>Linh</i></div></div><button class="dong" type="button">GẤP THƯ LẠI</button></div></div>
+ <div id="mdTen" class="mdLop"><form id="mdForm"><h2 id="mdTieu"></h2><label for="mdNhap">Tối đa 12 ký tự. Bạn đổi lại được trong Thiết lập, thẻ Nhân vật.</label><input id="mdNhap" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button id="mdNgau" type="button">GỢI Ý</button><p id="mdLoi" class="loi" role="alert"></p><button class="chinh" type="submit">XONG</button></form></div>
+</div><div id="mdChop"></div><div id="mdVong"></div><div id="mdGoi" role="status"></div><button id="mdBoTran" type="button">BỎ QUA TRẬN</button>
+<div id="errWrap"><div id="errBox"><h2>⚠ GAME PHÁT SINH LỖI</h2><p>Thông tin kỹ thuật để xác định nguyên nhân:</p><div id="errMsg"></div><button id="copyErr">Sao chép lỗi</button><button id="reload">Tải lại game</button></div></div>
+<script>mdPT(20)</script>
+<script>
+@@js/00_anh_dung_chung.js@@
+(function(){
+"use strict";
+@@js/01_bien_va_o_luu.js@@
+@@js/02_ky_nang.js@@
+@@js/03_save_va_tui_do.js@@
+@@js/04_hinh_ky_nang.js@@
+@@js/05_cuong_hoa.js@@
+@@js/06_am_thanh.js@@
+@@js/07_quai_va_sat_thuong.js@@
+@@js/08_quai_mo_rong.js@@
+@@js/09_giao_dien_va_vong_cap_nhat.js@@
+@@js/10_ve_nhan_vat_va_quai.js@@
+@@js/11_icon_trang_bi.js@@
+@@js/12_ve_quan_do_va_canh_nen.js@@
+@@js/13_bo_hac_long_va_do_kho.js@@
+@@js/14_binh_an_thon.js@@
+@@js/15_binh_minh.js@@
+@@js/16_viec_vat_meo_mun.js@@
+@@js/17_tuy_chon_giao_dien.js@@
+@@js/18_nhiem_vu_va_cong_map.js@@
+@@js/19_exp_auto_farm_do_roi.js@@
+@@js/20_aura_va_an_phe.js@@
+@@js/21_chat_lenh_danh_hieu.js@@
+@@js/22_anh_sang_nhan_vat.js@@
+@@js/23_dai_kiem_kiem_thanh.js@@
+@@js/24_don_danh_thuong.js@@
+@@js/25_bang_nhan_vat_va_lenh_thu.js@@
+@@js/26_boss_va_cua_hang_lang.js@@
+@@js/27_danh_tuong.js@@
+@@js/28_my_nu.js@@
+@@js/29_viec_ngay_thanh_tuu.js@@
+@@js/30_pho_ban.js@@
+@@js/31_dong_hanh_hoang_kim.js@@
+@@js/32_pho_ban_khan_vang_hinh.js@@
+@@js/33_pho_ban_dong_trac.js@@
+@@js/34_phan_mo_dau.js@@
+@@js/35_pho_ban_tan_lang.js@@
+@@js/36_xich_bich.js@@
+@@js/37_bo_chu_tuoc.js@@
+@@js/38_chu_du.js@@
+@@js/39_hoi_4_7.js@@
+@@js/40_nv_tieu_my.js@@
+@@js/41_nv_vo_anh.js@@
+@@js/42_bia_phong_an.js@@
+@@js/43_nhieu_tang_va_thuong.js@@
+@@js/44_nv_huyen_am.js@@
+@@js/45_nv_tuy_long.js@@
+@@js/46_nv_kiem_khach.js@@
+@@js/47_nv_duong_yen.js@@
+@@js/48_nv_duong_vu.js@@
+@@js/49_nv_bach_diem.js@@
+@@js/50_hoang_co_lam.js@@
+@@js/51_hoi_8.js@@
+@@js/52_khung_map_moi.js@@
+@@js/53_van_quy_uyen.js@@
+@@js/54_hoi_9.js@@
+@@js/55_thien_mon.js@@
+@@js/56_hoi_10.js@@
+@@js/57_bo_vo_danh.js@@
+@@js/58_vong_lap_chinh.js@@
+})();
+</script><script>mdPT(60)</script><style id="v524">
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+#hud{left:max(8px,env(safe-area-inset-left))!important;top:6px!important;width:150px!important;min-width:0!important;padding:4px 8px!important;font-size:10px!important;line-height:1.25!important;pointer-events:auto!important}
+#hud b,#hud br:nth-of-type(-n+2),#mapName{display:none!important}
+#hud #mapName+*{margin:0}
+#xpTrack{width:100%!important}
+#hud{font-size:0!important}#hud span{font-size:10px!important}#level,#gold{margin-right:4px}
+#worldMapToggle,#miniMapToggle{top:6px!important;bottom:auto!important;height:30px!important;min-height:0!important;width:80px!important;padding:0 4px!important;font-size:10px!important}
+#worldMapToggle{left:calc(env(safe-area-inset-left) + 166px)!important}
+#miniMapToggle{left:calc(env(safe-area-inset-left) + 252px)!important}
+#gameMenuToggle{top:6px!important}
+#settingsToggle{top:44px!important;bottom:auto!important}
+#soundToggle{left:auto!important;right:8px!important;top:78px!important;bottom:auto!important;font-size:9px!important}
+#quest{left:max(8px,env(safe-area-inset-left))!important;top:78px!important;max-width:190px!important;padding:3px 8px!important;font-size:10px!important;line-height:1.3!important;background:#111c2b99!important}
+#autoCombatBtn,#autoFarmZoneBtn{left:calc(env(safe-area-inset-left) + 108px)!important;right:auto!important;top:auto!important;width:88px!important;height:32px!important;min-height:0!important;padding:0!important;font-size:10px!important}
+#autoCombatBtn{bottom:calc(env(safe-area-inset-bottom) + 8px)!important}
+#autoFarmZoneBtn{bottom:calc(env(safe-area-inset-bottom) + 46px)!important}
+#debug{top:6px!important;bottom:auto!important;left:30%!important;font-size:8px!important;line-height:1.15!important}
+}
+</style>
+<style id="v525">
+@@css/03_v525.css@@
+</style>
+<script>
+(function(){
+function open(id){var e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=="none"}
+function sync(){
+ var v=["gameMenuOverlay","settingsOverlay","worldMapOverlay","langOverlay"].some(open);
+ if(document.body.classList.contains("popup")!==v)document.body.classList.toggle("popup",v);
+}
+setInterval(sync,150);
+})();
+</script>
+<style id="v559">
+@@css/04_v559.css@@
+</style>
+<script>(function(){var d=document.getElementById("dialog"),b=document.createElement("button");b.id="dialogX";b.type="button";b.textContent="✕";b.onclick=function(){window.closeDialog()};d.appendChild(b)})();</script>
+<style id="v564skill">
+@@css/05_v564skill.css@@
+</style>
+<style id="v5691chat">
+@@css/06_v5691chat.css@@
+</style>
+<style id="v567ui">
+@@css/07_v567ui.css@@
+</style>
+<style id="v568ui">
+@@css/08_v568ui.css@@
+</style>
+<style id="v571lang">
+@@css/09_v571lang.css@@
+</style>
+<style id="v578dh">
+@@css/10_v578dh.css@@
+</style>
+<style id="v572viec">
+.viecThanh{height:7px;margin-top:6px;border-radius:4px;background:#0c1520;overflow:hidden}.viecThanh div{height:100%;background:linear-gradient(90deg,#c08a3e,#ffd766)}
+.vangDong{font-size:16px;font-weight:900;margin-top:4px}
+</style>
+<style id="v581">
+@@css/11_v581.css@@
+</style>
+<style id="maps3">[data-world-map="4"],[data-auto-farm-zone="4"],[data-world-map="5"],[data-auto-farm-zone="5"],[data-world-map="6"],[data-auto-farm-zone="6"],[data-world-map="7"],[data-auto-farm-zone="7"],[data-world-map="8"],[data-auto-farm-zone="8"],[data-world-map="9"],[data-auto-farm-zone="9"],[data-world-map="11"],[data-auto-farm-zone="11"],[data-world-map="12"],[data-auto-farm-zone="12"]{display:none!important}</style>
+<style id="v618nut">
+@@css/12_v618nut.css@@
+</style>
+</body></html>
+<style id="v583pb">
+@@css/13_v583pb.css@@
+</style>
+<script type="application/json" id="nhatKyPhatTrien">@@du_lieu/nhat_ky.json@@</script>
+<style id="v602ui">
+@@css/14_v602ui.css@@
+</style>
+<script>(function(){ // v6.02: mái ngói, lan can và chuyển động mở cho ba cửa sổ lớn; nạp sẵn phông cho chữ vẽ trong khung game
+[["gameMenuOverlay","gameMenuWindow"],["langOverlay","langWindow"],["worldMapOverlay","worldMapWindow"]].forEach(function(c){
+var o=document.getElementById(c[0]),w=document.getElementById(c[1]),mo=false;if(!o||!w)return;
+if(!w.querySelector(".maiNha"))["maiNha","lanCan"].forEach(function(l){var e=document.createElement("span");e.className=l;w.appendChild(e)});
+new MutationObserver(function(){var m=o.style.display==="flex";if(m===mo)return;mo=m;w.classList.toggle("vao",m)}).observe(o,{attributes:true,attributeFilter:["style"]});
+w.addEventListener("animationend",function(e){if(e.target===w)w.classList.remove("vao")})});
+if(document.fonts)["500 12px Be Vietnam Pro","700 12px Be Vietnam Pro","700 22px Grenze"].forEach(function(f){document.fonts.load(f,"Aạ").catch(function(){})}),document.fonts.load("12px GD Icon","\ud83d\udd12").catch(function(){})})();</script>

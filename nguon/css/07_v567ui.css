@@ -1,0 +1,96 @@
+:root{--hudS:1;--btnS:1;--uiA:1;--a:56px;--sk:46px;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--bs:var(--btnS);--hs:var(--hudS)}
+/* Cụm thông tin góc trái: xếp theo luồng nên không còn đè nhau */
+#topLeft{position:fixed;z-index:9;left:max(10px,var(--sal));top:max(8px,var(--sat));display:grid;gap:7px;justify-items:start;pointer-events:none;transform:scale(var(--hs));transform-origin:0 0;opacity:var(--uiA)}
+#topLeft>#hud,#topLeft>#quest,#navRow button,#miniMapPanel{position:static!important;inset:auto!important}
+#topLeft>#quest{max-width:290px!important}
+#navRow{display:flex;gap:6px;pointer-events:auto}#navRow button{min-height:36px}
+#miniMapPanel{pointer-events:auto}
+#gameMenuToggle{right:max(10px,var(--sar))!important;top:max(8px,var(--sat))!important;min-height:44px;min-width:44px;padding:0 14px!important;font-size:12px}
+#dungeonToggle{right:max(10px,var(--sar))!important;top:calc(max(8px,var(--sat)) + 52px)!important}
+#help{top:calc(max(8px,var(--sat)) + 54px);opacity:var(--uiA)}
+body.no-quest #quest,body.no-map #worldMapToggle,body.no-map #miniMapToggle,body.no-map #miniMapPanel,body.no-help #help,body.no-auto:not(.autoOn) #autoCombatBtn{display:none!important}
+#rotateHint{display:none!important}
+/* Hai cụm điều khiển dưới cùng */
+#mobile{left:max(12px,var(--sal))!important;right:max(12px,var(--sar))!important;bottom:max(12px,var(--sab))!important;display:flex;justify-content:space-between;align-items:flex-end;opacity:var(--uiA);z-index:8}
+body.uiSwap #mobile{flex-direction:row-reverse}
+#leftDock{display:flex;align-items:flex-end;gap:12px}#rightDock{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+body.uiSwap #leftDock{flex-direction:row-reverse}body.uiSwap #rightDock{align-items:flex-start}
+#pad{flex:none;touch-action:none}
+#mobile .actions{margin:0;gap:8px;pointer-events:auto}
+#mobile .act,#mobile .act.alt{width:calc(var(--a)*var(--bs));height:calc(var(--a)*var(--bs));padding:0;font-size:calc(11px*var(--bs));touch-action:manipulation}
+#skillBar{position:relative;right:auto;bottom:auto;gap:6px}
+.skillBtn{width:calc(var(--sk)*var(--bs));height:calc(var(--sk)*var(--bs));font-size:calc(18px*var(--bs))}
+#autoCombatBtn{position:static!important;pointer-events:auto;min-height:44px;height:auto!important;width:auto!important;padding:0 14px!important;font-size:12px!important}
+body.popup #topLeft,body.popup #help,body.popup #dungeonToggle,body.popup #interactHint{visibility:hidden!important}
+/* Hội thoại */
+#dialog{z-index:60}#dialogText{line-height:1.45;margin-top:4px;padding-right:22px}#dialogOptions{display:flex;flex-wrap:wrap;gap:8px}#dialogOptions:empty{display:none}
+#dialog #dialogOptions button{background:#2c4257;color:#ffe8b4;border:1px solid #d8bb7d}#dialog button:not(#dialogX){min-height:42px;padding:7px 14px}#dialog #dialogX{margin:0;padding:0;width:36px;height:36px}
+/* Bảng Thiết lập hợp nhất: đầu trang và thẻ đứng yên, mỗi thẻ tự cuộn */
+#gameMenuWindow{height:min(660px,92dvh);overflow:hidden!important}
+.gameMenuHeader{flex:none}.gameMenuHeader button{min-height:40px;min-width:44px}
+.gameMenuTabs{flex:none;display:flex!important;overflow-x:auto;scrollbar-width:none;gap:6px}.gameMenuTabs::-webkit-scrollbar{display:none}
+.gameMenuTab{flex:1 0 auto;min-width:92px;min-height:42px;white-space:nowrap}
+.gameMenuBody{flex:1;min-height:0;overflow:hidden!important;padding:0!important}
+.gameMenuPane{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:10px;-webkit-overflow-scrolling:touch}
+#menuPaneBag .bagLayout{max-height:none!important;overflow:visible!important}
+.settingsRow:first-child{border-top:0}.settingsRow button{min-height:44px}
+#menuPaneSystem .settingsRow button{position:static!important;width:auto!important;font-size:12px!important;inset:auto!important}
+.uiStep{display:flex;align-items:center;gap:8px}.uiStep span{min-width:46px;text-align:center;font-weight:900;color:#ffe3a4}.uiStep button{min-width:44px!important;font-size:18px;padding:0}.uiStep button:disabled{opacity:.35}
+body:not(.gm) .gmRow{display:none}
+#gameVersion{display:block;width:100%;margin-top:10px;padding:12px;border:0;background:none;color:#8d9aa6;font-size:11px;text-align:center}
+#autoFarmPanel{color:#fff0ce;font:12px system-ui}#autoFarmPanel label,#bagAuto label{min-height:40px}
+#autoFarmPanel input,#bagAuto input{width:22px;height:22px}#autoFarmPanel select,#bagAuto select,#bagFilter{min-height:38px;border-radius:7px;background:#1c2937;color:#fff0ce;border:1px solid #9b825d;font-size:13px}
+#autoZones{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}#autoZones button{min-height:44px}
+#bagAuto{font-size:12px;border-top:1px solid #9b825d66;margin-top:9px;padding-top:4px}
+#bagFilterRow{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:12px}#bagFilter{flex:1}
+.bagSlot.dim{opacity:.2}.bagSlot.gold,.equipSlot.gold{border-color:#ffcf4a!important;box-shadow:inset 0 0 9px #ffcf4a88;background:linear-gradient(145deg,#3b2c10,#120d14)}.gold img{filter:brightness(.62) sepia(1) saturate(4.5) hue-rotate(-8deg) contrast(1.25)}
+/* Cảm ứng */
+@media (pointer:coarse){
+ :root{--a:50px;--sk:44px}
+ #hud{pointer-events:none!important}
+ #gameMenuOverlay{padding:var(--sat) var(--sar) var(--sab) var(--sal)!important;background:#152130}
+ .gameMenuHeader{position:static!important}
+ #pad{width:calc(96px*var(--bs))!important;height:calc(96px*var(--bs))!important;flex-basis:auto!important}
+ #menuPaneBag .bagLabel{margin-bottom:6px}
+ #itemActions button{min-height:42px}
+ .statRow button{min-width:44px;min-height:40px}#gameMenuOverlay .statRow button{touch-action:none!important}.statRow{grid-template-columns:1fr 70px 48px}
+}
+@media (pointer:coarse) and (orientation:portrait){
+ :root{--a:52px;--bs:min(var(--btnS),1.15)}
+ #topLeft>#hud{max-width:calc((100vw - 146px)/var(--hs))!important}
+ #mobile .actions{display:grid;grid-template-columns:repeat(3,auto)}#mobile #dodge{grid-column:2}#mobile #attack{grid-column:3}
+ #leftDock,body.uiSwap #leftDock{flex-direction:column-reverse;align-items:flex-start}body.uiSwap #leftDock{align-items:flex-end}
+ #topLeft>#quest{max-width:min(230px,62vw)!important}
+ #dialog{bottom:calc(max(12px,var(--sab)) + 222px)}
+ #interactHint{bottom:46%}
+ #bossHud{top:calc(max(8px,var(--sat)) + 236px);width:min(330px,86vw)}#bossNotice{top:42%}
+ #toast{top:38%!important;width:max-content;max-width:88vw}
+ .bagLayout{grid-template-columns:minmax(0,1fr)!important}#bagGrid{grid-template-columns:repeat(7,minmax(0,1fr))!important}#bagGrid>*{height:44px!important}
+}
+@media (pointer:coarse) and (orientation:landscape){
+ #topLeft{grid-template-columns:auto auto;column-gap:8px}
+ #hud{grid-column:1;grid-row:1}#navRow{grid-column:2;grid-row:1}#quest{grid-column:1;grid-row:2}#miniMapPanel{grid-column:2;grid-row:2}
+ #bossHud{left:auto!important;right:max(10px,var(--sar));transform:none;top:calc(max(8px,var(--sat)) + 50px)!important}
+ #interactHint{bottom:max(16px,var(--sab));left:46%}
+ .statRow{padding:4px 0!important}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ :root{--a:46px;--sk:44px;--hs:min(var(--hudS),1.15)}
+ #autoCombatBtn{min-height:44px!important}#topLeft>#quest{max-width:200px!important}
+ #worldMapToggle,#miniMapToggle{width:auto!important;height:36px!important;padding:0 9px!important}
+ #pad{width:calc(88px*var(--bs))!important;height:calc(88px*var(--bs))!important}
+ #rightDock{gap:7px}#dialog{bottom:12px!important}#gameMenuWindow{height:100%!important}
+ .gameMenuTab{min-height:40px}
+}
+@media (pointer:fine){#autoCombatBtn{margin-bottom:22px}}
+@media (pointer:fine) and (max-width:900px){#pad{display:none}}
+@media (pointer:fine){#dungeonToggle{top:172px!important}body.no-help #dungeonToggle{top:62px!important}}
+@media (pointer:coarse){#dungeonToggle{min-height:44px;padding:0 14px!important}}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:350px){:root{--a:46px;--bs:1;--hs:min(var(--hudS),1.1)}#skillBar{gap:4px}#leftDock{gap:8px}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:330px){:root{--bs:min(var(--btnS),1.12);--hs:min(var(--hudS),1.05)}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:330px){body.uiSwap{--bs:1}}
+body.popup #menuPaneSystem #soundToggle{visibility:visible!important}
+#dialogOptions{display:inline!important}#dialog #dialogOptions button{margin-right:8px}
+#dialog{max-height:78dvh;overflow:auto}
+@media (pointer:coarse){#dialog{bottom:max(12px,var(--sab))!important;max-height:78dvh!important;font-size:13px}}
+@media (pointer:coarse) and (orientation:portrait){#bossNotice{width:max-content;max-width:92vw;font-size:14px}#interactHint{bottom:42%}}
