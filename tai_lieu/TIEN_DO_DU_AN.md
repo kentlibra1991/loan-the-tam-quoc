@@ -1,7 +1,7 @@
 # Tiến độ dự án Loạn Thế Tam Quốc
 
 Cập nhật: 2/1/2027. Bản chơi được mới nhất: **v6.57** (`v657/tam_quoc_loan_the_v657.html`), mười nhân vật.
-Bản đã đóng gói gần nhất: IPA **v6.55** (`v655/`, chưa ký), APK **v6.55** (`v655/`). Mã dựng IPA v6.55 ở nhánh `claude/project-thread-08no0v` của kho `loan-the-tam-quoc`.
+Bản đã đóng gói gần nhất: IPA **v6.57** (`v657/`, chưa ký), APK **v6.55** (`v655/`). Mã dựng IPA v6.57 ở nhánh `claude/project-thread-vz9rcr` của kho `loan-the-tam-quoc`.
 Bản HTML v5.63–v6.52, hai bản thử Hoang Cổ Lâm và ruột 5 IPA cũ nằm trong `luu_tru/ban_cu.tar.xz` (không có bản rời). Lấy một bản: `tar -xJf luu_tru/ban_cu.tar.xz v643/tam_quoc_loan_the_v643.html`; cách dựng lại IPA ở `DOC.txt` trong kho.
 
 ## Quy tắc của chủ dự án
