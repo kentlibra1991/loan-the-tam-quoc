@@ -4,7 +4,7 @@ MAP_GATES[TMON_MAP]=[{quest:"vq_day_troi"}];
 HOI[10]="Tấm biển bỏ trống";
 var TS0="npc_hc_thong_soai",TS="npc_tmon_thong_soai",LAO="npc_tmon_lao",BD="npc_tmon_bach_diem",VT="tmon_vt",TD="tmon_td",T=TMON_TRUYEN,Q=questById;
 MR_TEN[VT]="Vô Thiên";MR_TEN[TD]="Tư Danh";
-var ME=["","","tm","va","ha","tl","dy","dv","bd"][NV]||"";
+var ME=NV>1?NV_DS[NV].hinh:"";
 // Lời riêng của người đang chơi: 10.1, 10.6 (trả lời "Ngươi giữ cái tên đó làm gì?"), 10.7
 var R=[["Bạn bước qua mặt gương và thấy mình đang đứng thẳng. Trời ở dưới chân, mà chân vẫn chạm đá.","Bạn đáp: “Để còn có người gọi ta về ăn cơm.”","Bạn đọc to tên mình một lần, rồi quay về."],
  ["Đám lính kia đi đều quá. Người sống đi mười bước thế nào cũng có một bước lệch.","Để các sư muội có chỗ mà mách.","Ta viết tên năm sư muội cho ông rồi đấy. Viết cho đẹp vào, chúng nó kén lắm."],
@@ -13,7 +13,9 @@ var R=[["Bạn bước qua mặt gương và thấy mình đang đứng thẳng.
  ["Thiên đình mà không có vò rượu nào. Thảo nào ai cũng bỏ đi.","Để quán rượu còn ghi sổ nợ.","Ông viết tên ta nhỏ thôi. Chủ nợ của ta cũng biết chữ."],
  ["Đội hình chặt, giáp sáng, không một ai thở. Ta chưa từng đánh đạo quân nào như thế.","Để kẻ đứng trước mũi thương biết mình thua ai.","Trong quân của ta có nhiều người chết không kịp để lại tên. Ta đọc, ông viết."],
  ["Ta quen đi trong bóng tối. Ở đây sáng quá, không có chỗ nào để nấp.","Ta có nhiều tên lắm. Ngươi hỏi cái nào?","Mấy cái tên giả của ta thì đừng ghi. Cái thật, ta nói nhỏ cho ông thôi."],
- ["Gió ở đây không mang mùi gì cả. Chỗ không có mùi là chỗ không ai sống.","Để bầy ta còn đường mà tìm về.","Ông viết thêm cho ta vài cái. Hỏa Nha, Tiểu Chước, Lão Diễm. Còn nữa, từ từ ta đọc."]][NV-1]||[];
+ ["Gió ở đây không mang mùi gì cả. Chỗ không có mùi là chỗ không ai sống.","Để bầy ta còn đường mà tìm về.","Ông viết thêm cho ta vài cái. Hỏa Nha, Tiểu Chước, Lão Diễm. Còn nữa, từ từ ta đọc."],
+ ["Thiên đình mà im như ngục lúc nửa đêm. Ta quen cái im này rồi.","Để nợ của ai, người đó trả. Không lẫn sang người khác.","Ông viết cho rõ. Ngày trước ta chỉ thấy tên người trong sổ án. Ghi vào sổ này thì đỡ nặng tay hơn."],
+ ["Trời dưới chân, đất trên đầu. Đặt bẫy ở đây thì đặt bên nào cho phải?","Để lần sau có giấu nữa thì còn người biết mà đi tìm.","Ông viết tên ta xong thì đừng gấp giấy lại. Ta từng gấp kỹ quá, suýt nữa chẳng ai mở ra được."]][NV-1]||[];
 function r(i){return [ME,R[i]]}
 function m(o){return Object.assign({type:"main",tuNhan:true,tuTra:true,hoi:10,cap:66,lv:70,share:1},o)}
 var DAN=BDG?TS:BD,AD=BDG?TS:BD,BOSS=regionalBossDefs[TMON_MAP].name;

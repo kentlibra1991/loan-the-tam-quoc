@@ -1,5 +1,5 @@
 // Chạy thử nhanh: mở game, vào chơi, bật Auto tới khi hạ được quái, báo mọi lỗi JavaScript.
-//   python3 cong_cu/dung.py --thu && node cong_cu/thu_nhanh.js        (cả 8 nhân vật, mỗi người một map)
+//   python3 cong_cu/dung.py --thu && node cong_cu/thu_nhanh.js        (cả 10 nhân vật, mỗi người một map)
 //   node cong_cu/thu_nhanh.js 3 16                                    (nhân vật 3, map 16)
 // Cần Playwright: npm install --no-save playwright && npx playwright install chromium
 const path = require("path"), fs = require("fs");
@@ -8,7 +8,7 @@ const RA = path.join(__dirname, "..", "ra"), FILE = path.join(RA, "game_thu.html
 if (!fs.existsSync(FILE)) { console.error("Chưa có ra/game_thu.html. Chạy: python3 cong_cu/dung.py --thu"); process.exit(1); }
 const [nvChon, mapChon] = process.argv.slice(2).map(Number);
 // Mỗi nhân vật một map khác nhau để phủ được nhiều map nhất
-const MAP_MAU = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 10, 6: 16, 7: 13, 8: 14 };
+const MAP_MAU = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 10, 6: 16, 7: 13, 8: 14, 9: 3, 10: 2 };
 const viec = nvChon ? [[nvChon, mapChon >= 0 ? mapChon : MAP_MAU[nvChon]]] : Object.entries(MAP_MAU).map(([n, m]) => [+n, m]);
 
 async function thu(nv, map) {

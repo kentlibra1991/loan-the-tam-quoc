@@ -1,5 +1,5 @@
 // v6.31: hai nhân vật, hai ô save. Ô 1 dùng đúng tên khóa cũ; ô 2 thêm đuôi __o2 cho các khóa riêng của nhân vật. Thiết lập máy (âm thanh, giao diện) dùng chung.
-var NV_KEY="tamquoc_o_dang_choi",NV=(function(){try{var o=window.localStorage.getItem(NV_KEY);return /^[2-9]$/.test(o)?Number(o):1}catch(e){return 1}})(),TM=NV===2,VA=NV===3,HA=NV===4,TLG=NV===5,DYE=NV===6,DVG=NV===7,BDG=NV===8,VA_INT=1.6;
+var NV_KEY="tamquoc_o_dang_choi",NV=(function(){try{var o=window.localStorage.getItem(NV_KEY);return /^([2-9]|10)$/.test(o)?Number(o):1}catch(e){return 1}})(),TM=NV===2,VA=NV===3,HA=NV===4,TLG=NV===5,DYE=NV===6,DVG=NV===7,BDG=NV===8,OHG=NV===9,HLG=NV===10,VA_INT=1.6;
 var NV_RIENG=/^tamquoc_(character_|current_map$|farm_v1$|roi_v1$|lenh_v1$|lenh_luu_v1$|do_that_v1$|gm_immortal$)/;
 function nvKhoa(k){return NV>1&&NV_RIENG.test(k)?k+"__o"+NV:k}
 var localStorage={getItem:function(k){return window.localStorage.getItem(nvKhoa(k))},setItem:function(k,v){window.localStorage.setItem(nvKhoa(k),v)},removeItem:function(k){window.localStorage.removeItem(nvKhoa(k))}};

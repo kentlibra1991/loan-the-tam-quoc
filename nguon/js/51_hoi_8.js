@@ -46,7 +46,7 @@ var _ucAn=updateCharacterUI;updateCharacterUI=function(){_ucAn();if(el("anCo"))a
 (function(){
 HOI[8]="Rừng trước loài người";
 var LB="npc_luu_ba",TS="npc_hc_thong_soai",BD="npc_hc_bach_diem",CK="hc_ck",LI="hc_linh",T=HC_TRUYEN.tranh,Q=questById;
-var ME=["","","tm","va","ha","tl","dy","dv","bd"][NV]||"",G=["","thiếu hiệp","cô","đại sư","cô nương","tráng sĩ","nữ hiệp","thiếu hiệp","thiếu hiệp"][NV]||"thiếu hiệp",GH=G.charAt(0).toUpperCase()+G.slice(1);
+var ME=NV>1?NV_DS[NV].hinh:"",G=["","thiếu hiệp","cô","đại sư","cô nương","tráng sĩ","nữ hiệp","thiếu hiệp","thiếu hiệp","Ôn gia","Hồ công tử"][NV]||"thiếu hiệp",GH=G.charAt(0).toUpperCase()+G.slice(1);
 // Lời riêng của người đang chơi: 8.1, 8.5, 8.7
 var R=[["Bạn áp tai xuống nền miếu. Một hơi thở vào, rất dài. Mãi không thấy thở ra.","Bạn thử đọc khẽ tên mình: {ten}. Trong rừng có tiếng gì vừa nuốt nước bọt.","Bạn sờ lên chỗ tên bị cạo. Ở Lạc Dương cũng có tấm bia khắc tên bạn. Nếu ai đó cạo nó đi, bạn có còn đứng đây không?"],
  ["Chuông của ta không kêu. Chuông im thì thứ ở dưới không phải ma.","Tên thật đừng gọi to quá. Ta giấu tên năm người suốt bao năm, cũng vì sợ có kẻ nghe thấy.","Cạo tên là để bắt ai đó biến mất. Người nhà ta thì khác, tên nào ta cũng dán bùa giữ lại."],
@@ -55,7 +55,9 @@ var R=[["Bạn áp tai xuống nền miếu. Một hơi thở vào, rất dài. 
  ["Đất mà cũng ngáy à? Để ta rót cho nó một chén, may ra ngủ say hơn.","Điền Sinh hả? Tên hay! Đứng sau lưng ta, làm một ngụm là hết run ngay.","Ta rót rượu xuống vực mà không nghe tiếng chạm đáy. Lần đầu ta thấy tiếc rượu."],
  ["Hoàng Phiêu không chịu bước qua cổng miếu. Nó chỉ đứng lại như thế khi phía trước có thú dữ.","Ta mang tên người khác ra trận bao năm. Ai vừa lấy lại được tên mình, ta giữ cho bằng được.","Tên ta từng bị khắc sai. Khắc sai thì còn sửa được. Cạo đi rồi thì lấy gì mà sửa?"],
  ["Ta không nghe thấy tiếng thở. Nhưng kim trong hộp đang rung, cả hai mươi sáu cây.","Đứng yên dưới bóng dù. Kẻ nào lại gần ba bước, ta bắn.","Xích nào cũng có một mắt yếu nhất. Cạo tên trên mắt này là để giấu chỗ yếu ấy."],
- ["Mùi này… Ta biết mùi này. Vậy mà mèo con bảo rừng không còn nữa.","Ta từng gọi tên từng người để họ chạy. Lần này ta đứng lại giữ một cái tên.","Loài của ta cũng bị cạo khỏi sách như thế này. Vậy mà ta vẫn còn đây."]][NV-1]||[];
+ ["Mùi này… Ta biết mùi này. Vậy mà mèo con bảo rừng không còn nữa.","Ta từng gọi tên từng người để họ chạy. Lần này ta đứng lại giữ một cái tên.","Loài của ta cũng bị cạo khỏi sách như thế này. Vậy mà ta vẫn còn đây."],
+ ["Dưới này có tiếng xích kéo. Ta nghe cả đời rồi, không nhầm được.","Đọc tên đi. Người của ta áp giải, ta nhớ tên từng người một.","Ta từng đọc nhiều bản án. Án nặng nhất là xóa tên. Kẻ nào cạo chỗ này cũng biết điều đó."],
+ ["Tai ta dựng hết cả lên rồi đây. Thở dài một hơi thế kia, phổi nó phải to bằng quả núi.","Nói nhỏ thôi. Trong rừng mà gọi tên thật là dại nhất đấy, người trong tộc ta dặn vậy.","Có người cất công cạo đi thì tên này đáng giá lắm. Ta mà giấu, ta cũng giấu cái đáng giá nhất."]][NV-1]||[];
 function r(i){return [ME,R[i]]}
 function m(o){return Object.assign({type:"main",tuNhan:true,tuTra:true,hoi:8,cap:65,lv:70,share:1},o)}
 var DAN=BDG?TS:BD; // chơi Bạch Diệm thì chính người này dẫn đường, Thống Soái giao việc
