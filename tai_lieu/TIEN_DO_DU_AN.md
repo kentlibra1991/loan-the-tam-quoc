@@ -1,7 +1,7 @@
 # Tiến độ dự án Loạn Thế Tam Quốc
 
-Cập nhật: 2/1/2027. Bản chơi được mới nhất: **v6.56** (`v656/tam_quoc_loan_the_v656.html`), chưa đóng gói APK, IPA.
-Bản đã đóng gói gần nhất: IPA **v6.55** (`v655/`, chưa ký), APK **v6.55** (`v655/`). Mã dựng IPA v6.55 ở nhánh `claude/project-thread-08no0v` của kho `loan-the-tam-quoc`.
+Cập nhật: 2/1/2027. Bản chơi được mới nhất: **v6.57** (`v657/tam_quoc_loan_the_v657.html`), mười nhân vật.
+Bản đã đóng gói gần nhất: IPA **v6.57** (`v657/`, chưa ký), APK **v6.55** (`v655/`). Mã dựng IPA v6.57 ở nhánh `claude/project-thread-vz9rcr` của kho `loan-the-tam-quoc`.
 Bản HTML v5.63–v6.52, hai bản thử Hoang Cổ Lâm và ruột 5 IPA cũ nằm trong `luu_tru/ban_cu.tar.xz` (không có bản rời). Lấy một bản: `tar -xJf luu_tru/ban_cu.tar.xz v643/tam_quoc_loan_the_v643.html`; cách dựng lại IPA ở `DOC.txt` trong kho.
 
 ## Quy tắc của chủ dự án
@@ -74,6 +74,7 @@ Bản HTML v5.63–v6.52, hai bản thử Hoang Cổ Lâm và ruột 5 IPA cũ n
 | v6.54 | Khung hình đều: cắt sẵn ô hình, bớt ghi giao diện, tính tiếng ở luồng riêng, máy dưới 30 FPS không còn chạy chậm lại. Lối chơi so từng khung giống v6.53. Chi tiết `v654/GHI_CHEP.md` |
 | v6.55 | Ưu tiên 60 khung hình: máy hụt khung tự giảm độ nét cảnh, có nút tắt. Lối chơi giống v6.54. Chi tiết `v655/GHI_CHEP.md` |
 | v6.56 | Hồi 9 Vạn Quỷ Uyên (luật Gọi Tên, boss Thập Điện Quỷ Vương) và Hồi 10 Thiên Môn Cấm Vực (luật Điều Cấm, boss Vô Thiên Ma Tôn): 14 nhiệm vụ, Ấn Hỗn Độn, Ấn Thao Thiết, Cổ Lực, bộ Vô Danh Thần Giáp. Chi tiết `v656/GHI_CHEP.md` |
+| v6.57 | Nhân vật thứ chín Ôn Hạc (mở khi xong Hồi 7) và thứ mười Hồ Ly (có sẵn): mỗi người 15 kỹ năng, 13 vũ khí, 7 danh hiệu, cốt truyện và trailer riêng. Màn chọn nhân vật một cột dọc. Chi tiết `v657/GHI_CHEP.md` |
 
 ## Nhân vật thứ hai: Tiểu Mỹ (đã có trong game từ v6.31, truyện từ v6.32)
 - Đã chốt: tên Tiểu Mỹ, **song kiếm**, sát thương theo **DEX** (công thức riêng). Chỉ đánh thường là cận chiến, kỹ năng là kiếm độc tầm xa và triệu hồi. Kho đồ riêng, item giữ nguyên, riêng vũ khí có tên và icon riêng. Hai ô save, có màn chọn nhân vật, nhân vật cũ ở ô 1.
@@ -120,6 +121,13 @@ Bản HTML v5.63–v6.52, hai bản thử Hoang Cổ Lâm và ruột 5 IPA cũ n
 
 - Hầu yêu lông trắng cầm rìu xương, 50% chí mạng, tàng hình, phân thân, dịch chuyển. Mở khi xong Hồi 7 của bất kỳ nhân vật nào. Quyết định và link: `bach_diem/GHI_CHEP.md`
 - Sân chơi thử: https://claude.ai/artifact/QCor6GxPqWhBb7jtBVgMvB. Đã vẽ đủ 59/59 ảnh, tranh truyện ở `bach_diem/anh/tranh/`
+
+## Nhân vật thứ chín Ôn Hạc, thứ mười Hồ Ly (đã vào game từ v6.57)
+- Khung chung `nguon/js/49b_khung_nv_moi.js`, phần riêng `49c_nv_on_hac.js`, `49d_nv_ho_ly.js`. Bảng số `C` ở đầu mỗi tệp.
+- [ ] Hồ Ly chưa có ảnh đứng thở và chạy thật, đang dựng tạm từ dáng có sẵn
+- [ ] Ôn Hạc thiếu ảnh hiệu ứng riêng của Cửu U Phán Quan, đang ghép tạm từ hiệu ứng khác
+- [ ] Hồ Ly chưa có hình riêng cho vũ khí Hồ Dực Tước Danh, đang dùng hình nỏ thứ chín
+- [ ] Chơi thử trên điện thoại: cảm giác đánh tay của hai nhân vật
 
 ## Map Xích Bích Hỏa Hải (đã có trong v6.19)
 

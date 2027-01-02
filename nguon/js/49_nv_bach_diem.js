@@ -26,14 +26,14 @@ function bdGhiMo(){try{window.localStorage.setItem(BD_KHOA,"1")}catch(e){}}
 function bdDaMo(){try{var L=window.localStorage;if(L.getItem(BD_KHOA)==="1")return true;
   for(var i=1;i<NV_DS.length;i++){var d=null;try{d=JSON.parse(L.getItem(SAVE_KEY+(i>1?"__o"+i:""))||"null")}catch(e){}if(bdXong7(d)){bdGhiMo();return true}}}catch(e){}return false}
 NV_DS[8].khoa=function(){return !bdDaMo()};
-// thẻ còn khóa: bóng đen, chỉ thấy hai mắt
-function bdBong(c){var o=skinNap("bd");if(!o){if(c.isConnected)setTimeout(function(){bdBong(c)},120);return}
- var g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);mdHero(g,"bd","idle",0,c.width/2,c.height-10,c.height-34,1);g.globalCompositeOperation="source-atop";g.fillStyle="#0a0608";g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation="source-over";
- [[159.5,30.5],[166,31]].forEach(function(p){var r=g.createRadialGradient(p[0],p[1],0,p[0],p[1],7);r.addColorStop(0,"#ffd27a");r.addColorStop(.3,"#ff8a1e");r.addColorStop(1,"rgba(255,90,10,0)");g.fillStyle=r;g.fillRect(p[0]-7,p[1]-7,14,14)})}
+// thẻ còn khóa: bóng đen, chỉ thấy hai mắt (N.mat trong NV_DS)
+function bdBong(c,N){var o=skinNap(N.hinh);if(!o){if(c.isConnected)setTimeout(function(){bdBong(c,N)},120);return}
+ var g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);mdHero(g,N.hinh,"idle",0,c.width/2,c.height-10,c.height-34,1);g.globalCompositeOperation="source-atop";g.fillStyle="#0a0608";g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation="source-over";
+ N.mat.forEach(function(p){var r=g.createRadialGradient(p[0],p[1],0,p[0],p[1],7);r.addColorStop(0,"#ffd27a");r.addColorStop(.3,"#ff8a1e");r.addColorStop(1,"rgba(255,90,10,0)");g.fillStyle=r;g.fillRect(p[0]-7,p[1]-7,14,14)})}
 (function(){
  var _fq=finishQuest;finishQuest=function(id){var truoc=id==="binh_an"&&bdDaMo(),ok=_fq(id);if(ok&&id==="binh_an"&&!truoc){bdGhiMo();bdChoCanh=true}return ok};
  var _nhip=truyenNhip;truyenNhip=function(){if(bdChoCanh&&!dialogOpen&&!pb&&!bmHt&&!player.dead){bdChoCanh=false;canhMo("bd_mo");return}_nhip()};
- var s=mk("style");s.textContent=".nvThe.khoa{border-color:#4a3a34;background:linear-gradient(150deg,#1a1012,#0d090c 70%)}.nvThe.khoa canvas{filter:none}.nvThe.khoa .nvChu b{color:#d8b9a4}.nvThe.khoa .nvChu em{background:#2a2023;border-color:#6d5a52;color:#d9c8b8}.nvThe.khoa.rung .nvChu small{color:#ffb45e}";document.head.appendChild(s);
+ var s=mk("style");s.textContent=".nvThe.khoa{border-color:#4a3a34;background:linear-gradient(150deg,#1a1012,#0d090c 70%)}.nvThe.khoa canvas{filter:none}.nvThe.khoa .nvChu b{color:#d8b9a4}.nvThe.khoa em{background:#2a2023;border-color:#6d5a52;color:#d9c8b8}.nvThe.khoa.rung .nvChu small{color:#ffb45e}";document.head.appendChild(s);
 })();
 
 // ----- B. BẠCH DIỆM -----

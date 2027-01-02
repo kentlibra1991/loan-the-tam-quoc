@@ -2,7 +2,7 @@
 BO.vodanh={ten:"VÔ DANH THẦN GIÁP",bieu:"📜",mau:"#ffe08a",cap:66,pham:4,bac:[{ilvl:66,he:1},{ilvl:69,he:1.05},{ilvl:72,he:1.1,pham:5}],
 rieng:"Chính Danh: mỗi đòn trúng khắc một nét lên mục tiêu, đủ 5 nét thì cái tên nổ sáng, gây 350% Công lên mọi kẻ địch xung quanh. Mỗi 5 giây tối đa một lần.",
 mon:{
- vd_tuoc_danh:{name:["","Tước Danh Kiếm","Tước Danh Song Kiếm","Tước Danh Quyền","Tước Danh Cầm","Tước Danh Trượng","Tước Danh Thương","Tước Danh Tán","Tước Danh Phủ"][NV]||"Tước Danh Kiếm",icon:"🗡️",slot:"weapon"},
+ vd_tuoc_danh:{name:["","Tước Danh Kiếm","Tước Danh Song Kiếm","Tước Danh Quyền","Tước Danh Cầm","Tước Danh Trượng","Tước Danh Thương","Tước Danh Tán","Tước Danh Phủ","Vô Danh Trảm Nghiệp Xích","Hồ Dực Tước Danh"][NV]||"Tước Danh Kiếm",icon:"🗡️",slot:"weapon"},
  vd_vo_ngan:{name:"Vô Ngân Quan",icon:"⛑️",slot:"helmet"},vd_thien_thu:{name:"Thiên Thư Giáp",icon:"🛡️",slot:"armor"},
  vd_khac_danh:{name:"Khắc Danh Giới",icon:"💍",slot:"ring"},vd_dap_van:{name:"Đạp Vân Ngoa",icon:"👢",slot:"boots"},vd_tu_danh:{name:"Tư Danh Bội",icon:"📿",slot:"amulet"}
 },
@@ -13,7 +13,7 @@ thuong:[
  {need:4,stats:{skillPower:.06,critDmg:.08},text:"Sát thương kỹ năng +6% · Sát thương chí mạng +8%"},
  {need:6,bac:3,stats:{},text:"Chính Danh · Aura Nét Vàng (6 món bậc 3)"}
 ]};
-(function(){var I=TMON_ANH.icon,vk=["","kiem_khach","tieu_my","vo_anh","huyen_am","tuy_long","duong_yen","duong_vu","bach_diem"][NV]||"kiem_khach",A={vd_tuoc_danh:I["vk_"+vk],vd_vo_ngan:I.mu,vd_thien_thu:I.giap,vd_khac_danh:I.nhan,vd_dap_van:I.giay,vd_tu_danh:I.boi};
+(function(){var I=TMON_ANH.icon,vk=["","kiem_khach","tieu_my","vo_anh","huyen_am","tuy_long","duong_yen","duong_vu","bach_diem","on_hac","ho_ly"][NV]||"kiem_khach",A={vd_tuoc_danh:I["vk_"+vk],vd_vo_ngan:I.mu,vd_thien_thu:I.giap,vd_khac_danh:I.nhan,vd_dap_van:I.giay,vd_tu_danh:I.boi};
  Object.keys(A).forEach(function(k){BO_ANH[k]=A[k];BO_IMG[k]=newImg(A[k])})})();
 VIEN_MAU.vodanh=["#8a7430","#fff0b0"];
 MANH.vodanh={ten:"Mảnh Vô Danh",bo:"Vô Danh",nguon:"hạ Cùng Kỳ, Thập Điện Quỷ Vương hoặc Vô Thiên Ma Tôn sau nhiệm vụ “Gọi tên hắn”",so:"1 ở Thường, 2 ở Khó, 3 ở Ác Mộng",doi:60};

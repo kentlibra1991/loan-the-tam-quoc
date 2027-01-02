@@ -28,7 +28,7 @@ VQ_VUONG.img=newImg(VQ_VUONG.src);VQ_HD.img=newImg(VQ_HD.src);Object.keys(VQ_ANH
 AN.ds[1].anh=VQ_ANH.icon.hon_don_manh;
 
 // ----- Trạng thái, dựng lại mỗi lần vào map. hon: {x, y: chân, t, sp, plat, max, mat: hồn rơi từ mặt nạ boss} -----
-var vq=null,vqXa=NV===4||NV===7;
+var vq=null,vqXa=NV===4||NV===7||HLG;
 function vqO(){return currentMap===VQ_MAP&&!pb&&!bmHt}
 function vqMoi(){return {hon:[],chuoi:0,cam:0,bay:[],gio:[],cot:[],no:[],ten:null,matNa:10,goiCho:0,hienChuoi:0,toi:0}}
 MAP_RIENG[VQ_MAP]={terr:mrTerr(VQ_ANH.dat),doiHinh:function(){mrTinhAnh("vq_phap_quan",9,50)},nghi:function(m){return m.vqDoc>0||!!m.vqToi}};

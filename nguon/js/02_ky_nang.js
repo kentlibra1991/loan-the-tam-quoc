@@ -321,7 +321,7 @@ function armorPen(){return Math.min(.45,equippedStat("pen"))}
 function damageResist(){return Math.min(.45,equippedStat("resist")+(hkBia?0:hkAura("giam")))}
 function attackDamage(){return Math.round((24+(VA||HA?(character.int+equippedStat("str")-5)*VA_INT:((TM?character.dex:character.str)+equippedStat("str")-5)*2)+equippedStat("atk"))*passiveMultiplier()*(1+myNuBuff("cong")+boBonus("cong")+baoNoCong()+hkAura("cong"))*(1+dhThuong()))} // skillDamage và physicalDamage đều gọi hàm này nên buff chỉ nhân một lần
 // v6.47: chỉ số chính của từng nhân vật cộng thẳng vào sát thương chiêu, mỗi điểm một phần (STR trên đồ tính cùng). Tiểu Mỹ đã có sẵn .0025 trong skillDamage.
-var CS_CHINH={1:["str",.001],2:["dex",.0025],3:["int",.001],4:["int",.001],5:["vit",.0006],6:["str",.001],7:["dex",.0005],8:["dex",.0005]}[NV],csKhongChinh=false;
+var CS_CHINH={1:["str",.001],2:["dex",.0025],3:["int",.001],4:["int",.001],5:["vit",.0006],6:["str",.001],7:["dex",.0005],8:["dex",.0005],9:["str",.001],10:["dex",.0005]}[NV],csKhongChinh=false;
 function csChinhPhan(){return CS_CHINH?(character[CS_CHINH[0]]+equippedStat("str"))*CS_CHINH[1]:0}
 function csChinhThang(){return TM||csKhongChinh||pb&&pb.moMan?0:csChinhPhan()}
 function hkCongChieu(){csKhongChinh=true;try{return skillDamage()}finally{csKhongChinh=false}} // Hoàng Kim đồng hành giữ nguyên sức

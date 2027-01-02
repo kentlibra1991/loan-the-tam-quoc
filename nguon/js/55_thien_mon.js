@@ -29,7 +29,7 @@ TMON_VT.img=newImg(TMON_VT.src);Object.keys(TMON_ANH.vat).forEach(function(k){TM
 AN.ds[2].anh=TMON_ANH.icon.thao_thiet_manh;
 
 // ----- Trạng thái. luat: điều cấm chung · phu: điều cấm thêm của Tiên Tướng hoặc boss. L={ma,bao,t,dai,pham,cham,quai} -----
-var tmn=null,tmonXa=NV===4||NV===7;
+var tmn=null,tmonXa=NV===4||NV===7||HLG;
 function tmonO(){return currentMap===TMON_MAP&&!pb&&!bmHt}
 function tmonMoi(){return {cho:18,luat:null,phu:null,cuoi:"",yen:0,neo:0,dat:0,set:[],vong:[],the:[],chay:null,cua:null,cuaCho:25,net:null,netCho:3,nghen:0,no:[]}}
 MAP_RIENG[TMON_MAP]={terr:mrTerr(TMON_ANH.dat),doiHinh:function(){mrTinhAnh("tmon_tien_tuong",8,50)},nghi:function(m){return m.tmChieu>0||!!m.tmNhay||m.tmLoan>0}};
